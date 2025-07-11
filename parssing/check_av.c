@@ -6,7 +6,7 @@ int check_is_cub(char *file)
     int i;
     int count;
 
-    len = strlen(file); // CHANGE TO FT_STRLEN
+    len = ft_strlen(file);
     i = 0;
     count = 0;
     if (len < 5)
@@ -24,7 +24,7 @@ int check_is_cub(char *file)
         else
             i++;
     }
-    if (count == 1 && strncmp(file + len - 4, ".cub", 4) == 0) // change to ft_strncmp
+    if (count == 1 && ft_strncmp(file + len - 4, ".cub", 4) == 0)
         return (0);
     return (1);
 }  

@@ -6,6 +6,7 @@
 # include <unistd.h>
 # include <string.h>
 # include <stdio.h>
+# include "../libft/libft.h"
 
 
 typedef struct s_formap
@@ -22,7 +23,7 @@ typedef struct  s_game
 	char	**map;
 	void	*mlx;
 	void	*win;
-	t_formap fomap;
+	t_formap formap;
 }               t_game;
 
 
