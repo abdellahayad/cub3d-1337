@@ -6,6 +6,7 @@
 # include <unistd.h>
 # include <string.h>
 # include <stdio.h>
+# include <mlx.h>
 
 
 typedef struct s_formap
