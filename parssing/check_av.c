@@ -29,7 +29,7 @@ int check_is_cub(char *file)
     return (1);
 }  
 
-int check_file(char *file, t_data *data)
+int check_file(char *file, t_game *data)
 {
     int fd;
 
@@ -45,7 +45,7 @@ int check_file(char *file, t_data *data)
     return (0);
 }
 
-int parss(t_data *data, char **av)
+int parss(t_game *data, char **av)
 {
     if (!check_file(av[1], &data))
         return (1);

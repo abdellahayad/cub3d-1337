@@ -2,10 +2,10 @@
 
 int main(int ac, char **av)
 {
-    t_data  data;
+    t_game  game;
     if (ac != 2)
         return (1); // error msg
-    inti_data(&data);
-    if (!parss(&data, av))
+    inti_game(&game);
+    if (!parss(&game, av))
         return (1);
 }
