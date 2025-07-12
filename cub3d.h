@@ -1,15 +1,15 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include <stdlib.h>
 # include <fcntl.h>
-# include <unistd.h>
 # include <string.h>
 # include <stdio.h>
 # include <mlx.h>
-
+# include "./get_next_line/get_next_line.h"
 
 # define ussage_error "Usage: ./cube <map_file>\n"
+# define WIN_X 1000
+# define WIN_Y 800
 
 typedef struct s_formap
 {
