@@ -1,6 +1,6 @@
 #include "../cub3d.h"
 
-int check_is_cub(char *file)
+static int check_is_cub(char *file)
 {
     int     i;
     int     len;
@@ -41,6 +41,6 @@ int parss(t_game *data, char **av)
 {
     if (!check_file(av[1], data))
         return (1);
-    // info_parss(av[1], &data);
+    info_parss(av[1], data);
 	return (0);
 }

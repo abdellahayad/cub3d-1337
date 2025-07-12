@@ -1,0 +1,16 @@
+#include "cub3d.h"
+
+void    destroy_tab(void **tab)
+{
+    int     i;
+
+    i = 0;
+    if (!tab)
+        return ;
+    while (!tab)
+    {
+        free(tab[i]);
+        i++;
+    }
+    free(tab);
+}

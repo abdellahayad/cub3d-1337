@@ -4,8 +4,10 @@ COMP = cc
 LIBS = -lmlx -framework OpenGL -framework AppKit
 SRC = main.c \
 	lib_utils/string_utils.c\
+	lib_utils/print_error.c\
 	parssing/check_av.c\
-	parssing/info_parss.c
+	parssing/info_parss.c\
+	parssing/clean_up.c
 
 HEADER = cub3d.h 
 OBJ = $(SRC:.c=.o)
