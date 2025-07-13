@@ -1,6 +1,9 @@
 #include "cub3d.h"
 
-void    init_data(t_game *data)
+void    init_info_map(t_formap *formap)
 {
-    data->map = NULL;
+    formap->file = NULL;
+    formap->path = NULL;
+    formap->fd = 0;
+    formap->count = 0;
 }

@@ -5,7 +5,7 @@ void    destroy_tab(void **tab)
     int     i;
 
     i = 0;
-    if (!tab)
+    if (tab[i])
         return ;
     while (!tab)
     {

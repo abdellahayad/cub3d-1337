@@ -2,14 +2,19 @@ NAME = cub3d
 COMP = cc
 # FLAGS = -Wall -Wextra -Werror
 LIBS = -lmlx -framework OpenGL -framework AppKit
-SRC = main.c \
+
+SRC = main.c\
+	init/init_data.c\
+	get_next_line/get_next_line.c\
+	get_next_line/get_next_line_utils.c\
 	lib_utils/string_utils.c\
 	lib_utils/print_error.c\
 	parssing/check_av.c\
 	parssing/info_parss.c\
 	parssing/clean_up.c
 
-HEADER = cub3d.h 
+HEADER = cub3d.h get_next_line/get_next_line.h
+
 OBJ = $(SRC:.c=.o)
 
 all : $(NAME)
@@ -18,7 +23,7 @@ $(NAME) : $(OBJ)
 	$(COMP) $(FLAGS) $(OBJ) $(LIBS) -o $(NAME)
 
 %.o : %.c $(HEADER)
-	$(COMP)  $< -c -o $@
+	$(COMP) $(FLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
