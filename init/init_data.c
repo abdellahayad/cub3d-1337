@@ -1,5 +1,12 @@
 #include "cub3d.h"
 
+void init_fortex(t_fortex *fortex)
+{
+    fortex->NO = NULL;
+    fortex->SO = NULL;
+    fortex->WE = NULL;
+    fortex->EA = NULL;
+}
 void    init_info_map(t_formap *formap)
 {
     formap->file = NULL;

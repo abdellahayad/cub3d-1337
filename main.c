@@ -4,6 +4,7 @@
 void    init_game(t_game *game)
 {
 	init_info_map(&game->formap);
+	init_fortex(&game->fortex);
 }
 
 int main(int ac, char **av)
@@ -15,5 +16,4 @@ int main(int ac, char **av)
 	init_game(&game);
 	if (parss(&game, av))
 		return (1);
-	 
 }

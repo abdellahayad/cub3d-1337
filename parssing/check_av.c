@@ -42,7 +42,8 @@ int parss(t_game *game, char **av)
     if (check_file(av[1]))
         return (1);
     info_parss(av[1], game);
-    if (get_file_data(game, game->formap.file))
-		return (free_data(game)); // crete this function after finish 
+    if ((read_map_info(game, game->formap.file) == PARSE_FAILURE))
+		return (1); // crete free data function 
+    print_textures(&game->fortex); /// debag
 	return (0);
 }

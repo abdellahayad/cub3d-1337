@@ -14,3 +14,8 @@ void    destroy_tab(void **tab)
     }
     free(tab);
 }
+
+// void free_game(t_game *game)
+// {
+    
+// }
