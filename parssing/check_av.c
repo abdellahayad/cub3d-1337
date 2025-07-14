@@ -45,5 +45,9 @@ int parss(t_game *game, char **av)
     if ((read_map_info(game, game->formap.file) == PARSE_FAILURE))
 		return (1); // crete free data function 
     print_textures(&game->fortex); /// debag
+    if (game->fortex.F) // debag
+	        printf("F color: R=%d G=%d B=%d\n", game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
+    if (game->fortex.C) // debag
+	        printf("C color: R=%d G=%d B=%d\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
 	return (0);
 }

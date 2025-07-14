@@ -65,8 +65,11 @@ static int     extract_map_info(t_game *game, char **map, int r, int c)
                 return (PARSE_FAILURE); // return error message
         }
         else
+        {
+            puts("here");
             if (extratc_texture_color(&game->fortex, map[r]) == PARSE_FAILURE)
                 return (PARSE_FAILURE);
+        }
         return (PARSE_BREAK);
     }
     return (PARSE_CONTINUE);

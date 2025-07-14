@@ -6,6 +6,8 @@ void init_fortex(t_fortex *fortex)
     fortex->SO = NULL;
     fortex->WE = NULL;
     fortex->EA = NULL;
+    fortex->F = 0;
+    fortex->C = 0;
 }
 void    init_info_map(t_formap *formap)
 {
