@@ -1,19 +1,16 @@
-#include "cub3d.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   info_parss.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/17 09:10:16 by aayad             #+#    #+#             */
+/*   Updated: 2025/07/17 09:10:17 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-// void print_map(char **map) // remove after finish
-// {
-//     int i = 0;
-//     if (!map)
-//     {
-//         printf("Map is NULL\n");
-//         return;
-//     }
-//     while (map[i])
-//     {
-//         printf("[%d]: %s\n", i, map[i]);
-//         i++;
-//     }
-// }
+#include "cub3d.h"
 
 static void get_map(t_game *game)
 {
@@ -73,7 +70,6 @@ int info_parss(char *file, t_game *game)
     if (game->formap.fd < 0)
         return (ft_putendl_fd(error_oepn_file, 2), 2);
     get_map(game);
-    // print_map(game->formap.file);/// remove this dont forget...
     close(game->formap.fd);
     return (0);
 }

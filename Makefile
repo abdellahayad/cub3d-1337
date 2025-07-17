@@ -1,6 +1,6 @@
 NAME = cub3d
 COMP = cc
-FLAGS = -Wall -Wextra -Werror -fsanitize=address
+FLAGS = -Wall -Wextra -Werror #-fsanitize=address
 LIBS = -lmlx -framework OpenGL -framework AppKit
 
 SRC = main.c\
@@ -17,6 +17,8 @@ SRC = main.c\
 	parssing/clean_up.c\
 	parssing/scan_info_map.c\
 	parssing/get_texture_color.c\
+	parssing/create_map.c\
+	parssing/utils_parss.c\
 	debag.c
 
 HEADER = cub3d.h get_next_line/get_next_line.h
@@ -29,7 +31,7 @@ $(NAME) : $(OBJ)
 	$(COMP) $(FLAGS) $(OBJ) $(LIBS) -o $(NAME)
 
 %.o : %.c $(HEADER)
-	$(COMP) $(FLAGS) -c $< -o $@
+	$(COMP) -g $(FLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

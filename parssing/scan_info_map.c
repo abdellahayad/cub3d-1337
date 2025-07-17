@@ -1,5 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   scan_info_map.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
+/*   Updated: 2025/07/17 09:07:33 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
+static int check_eof_map(t_formap  *formap)
+{
+    int     j;
+    
+    if (!formap || !formap->map)
+        return (PARSE_FAILURE);
+    while (formap->file[formap->end_of_map])
+    {
+        j = 0;
+        while (formap->file[formap->end_of_map][j])
+        {
+            if (!ft_whitespace(formap->file[formap->end_of_map][j]))
+                return (PARSE_FAILURE);
+            j++;
+        }
+        formap->end_of_map++;
+    }
+    return (PARSE_SUCCESS);
+}
 static char   *texture(char *line)
 {
     int     start;
@@ -33,7 +64,7 @@ static int extract_texture_path(t_fortex *fortex, char *line)
 
     while (*line == ' ' || *line == '\t')
         line++;
-    if (!line[0] || !line[1] || !ft_isspace(line[2]))
+    if (!line[0] || !line[1] || !ft_whitespace(line[2]))
         return (PARSE_FAILURE);
     path = texture(line + 2);
     if (!path)
@@ -47,33 +78,38 @@ static int extract_texture_path(t_fortex *fortex, char *line)
     else if (line[0] == 'E' && line[1] == 'A' && !fortex->EA)
         fortex->EA = path;
     else
-        return (free(path), PARSE_FAILURE);
+        return (PARSE_FAILURE);
     return (PARSE_SUCCESS);
-}
+} 
 
-static int     extract_map_info(t_game *game, char **map, int r, int c)
+static int extract_map_info(t_game *game, char **map, int r, int c)
 {
     while (map[r][c] == ' ' || map[r][c] == '\t' || map[r][c] == '\n')
         c++;
     if (!map[r][c])
         return (PARSE_CONTINUE);
-    if (ft_isprint(map[r][c]) && !ft_isdigit(map[r][c]))
+    if ((map[r][c] == 'N' && map[r][c + 1] == 'O') ||
+        (map[r][c] == 'S' && map[r][c + 1] == 'O') ||
+        (map[r][c] == 'W' && map[r][c + 1] == 'E') ||
+        (map[r][c] == 'E' && map[r][c + 1] == 'A'))
     {
-        if (map[r][c] && ft_isprint(map[r][c + 1]) && !ft_isdigit(map[r][c + 1]))
-        {
-            if (extract_texture_path(&game->fortex, map[r]) == PARSE_FAILURE)
-                return (PARSE_FAILURE); // return error message
-        }
-        else
-        {
-            puts("here");
-            if (extratc_texture_color(&game->fortex, map[r]) == PARSE_FAILURE)
-                return (PARSE_FAILURE);
-        }
-        return (PARSE_BREAK);
+        if (extract_texture_path(&game->fortex, map[r]) == PARSE_FAILURE)
+            return (PARSE_FAILURE);
     }
-    return (PARSE_CONTINUE);
+    else if (map[r][c] == 'F' || map[r][c] == 'C')
+    {
+        if (extratc_texture_color(&game->fortex, map[r]) == PARSE_FAILURE)
+            return (PARSE_FAILURE);
+    }
+    else if (ft_isdigit(map[r][c]))
+    {
+        if (generate_map(&game->formap, map, r) == PARSE_FAILURE)
+            return (PARSE_FAILURE); // error messge
+        return (PARSE_SUCCESS);
+    }
+    return (PARSE_BREAK);
 }
+
 
 int     read_map_info(t_game *game, char **map)
 {
@@ -91,107 +127,17 @@ int     read_map_info(t_game *game, char **map)
             if (status == PARSE_BREAK)
                 break ;
             else if (status == PARSE_FAILURE)
-                return (10);
+                return (PARSE_FAILURE);
+            else if (status == PARSE_SUCCESS)
+            {
+                printf("check_eof_map: end_of_map = %d\n", game->formap.end_of_map);
+                if (check_eof_map(&game->formap) == PARSE_FAILURE)
+                    return (ft_putendl_fd(invalid_map, 2), PARSE_FAILURE);
+                return (PARSE_SUCCESS);
+            }
             c++;
         }
         r++;
     }
     return (PARSE_SUCCESS);
 }
-// static t_parse_status	ignore_whitespaces_get_info(t_data *data, char **map, int i, int j)
-// {
-// 	while (map[i][j] == ' ' || map[i][j] == '\t' || map[i][j] == '\n')
-// 		j++;
-
-// 	if (!map[i][j])
-// 		return (PARSE_CONTINUE);
-
-// 	char current = map[i][j];
-// 	char next = map[i][j + 1];
-
-// 	if (ft_isprint(current) && !ft_isdigit(current))
-// 	{
-// 		if (next && ft_isprint(next) && !ft_isdigit(next))
-// 		{
-// 			if (fill_direction_textures(&data->texinfo, map[i], j) == -1)
-// 				return (err_msg(data->mapinfo.path, ERR_TEX_INVALID, PARSE_FAILURE));
-// 		}
-// 		else
-// 		{
-// 			if (fill_color_textures(data, &data->texinfo, map[i], j) == -1)
-// 				return (PARSE_FAILURE);
-// 		}
-// 		return (PARSE_BREAK);
-// 	}
-// 	else if (ft_isdigit(current))
-// 	{
-// 		if (create_map(data, map, i) == -1)
-// 			return (err_msg(data->mapinfo.path, ERR_INVALID_MAP, PARSE_FAILURE));
-// 		return (PARSE_SUCCESS);
-// 	}
-// 	return (PARSE_CONTINUE);
-// }
-
-
-// int	*set_rgb_colors(char *line)
-// {
-// 	char	**rgb_split;
-// 	int		*rgb;
-// 	int		count;
-
-// 	rgb_split = ft_split(line, ',');
-// 	if (!rgb_split)
-// 		return (NULL);
-
-// 	count = 0;
-// 	while (rgb_split[count])
-// 		count++;
-// 	if (count != 3)
-// 		return (free_tab(rgb_split), NULL);
-
-// 	rgb = malloc(sizeof(int) * 3);
-// 	if (!rgb)
-// 		return (free_tab(rgb_split), NULL);
-
-// 	if (!copy_into_rgb_array(rgb_split, rgb))
-// 		return (free_tab(rgb_split), NULL);
-
-// 	free_tab(rgb_split);
-// 	return (rgb);
-// }
-
-// int	*parse_rgb_values(char **rgb_strs, int *rgb)
-// {
-// 	int	i;
-// 	int	value;
-
-// 	i = 0;
-// 	while (i < 3)
-// 	{
-// 		if (no_digit(rgb_strs[i]))
-// 			return (free(rgb), NULL);
-
-// 		value = ft_atoi(rgb_strs[i]);
-// 		if (value < 0 || value > 255)
-// 			return (free(rgb), NULL);
-
-// 		rgb[i++] = value;
-// 	}
-// 	return (rgb);
-// }
-
-// bool contains_non_digit(const char *str)
-// {
-// 	int	i = 0;
-
-// 	if (!str || !str[0])
-// 		return (true); // string فارغ أو NULL
-
-// 	while (str[i])
-// 	{
-// 		if (!ft_isdigit(str[i]))
-// 			return (true);
-// 		i++;
-// 	}
-// 	return (false);
-// }

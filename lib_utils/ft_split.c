@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/17 09:09:04 by aayad             #+#    #+#             */
+/*   Updated: 2025/07/17 09:09:05 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 static int	count_words(const char *s, char c)
@@ -22,27 +34,44 @@ static int	count_words(const char *s, char c)
 	}
 	return (count);
 }
+static void	trim_bounds(const char *str, char delimiter, int *start, int *end)
+{
+	*start = 0;
+	while (str[*start] && (str[*start] == ' ' || str[*start] == '\t'
+		|| str[*start] == '\n' || str[*start] == '\r'))
+		(*start)++;
+	*end = *start;
+	while (str[*end] && str[*end] != delimiter)
+		(*end)++;
 
-static char	*wordcopy(char const *str, char c)
+	while (*end > *start && (str[*end - 1] == ' ' || str[*end - 1] == '\t'
+		|| str[*end - 1] == '\n' || str[*end - 1] == '\r'))
+		(*end)--;
+}
+
+static char	*wordcopy(const char *str, char delimiter)
 {
 	char	*word;
+	int		start;
+	int		end;
+	int		len;
 	int		i;
 
-	i = 0;
-	while (str[i] && str[i] != c)
-		i++;
-	word = malloc((i + 1) * sizeof(char));
+	trim_bounds(str, delimiter, &start, &end);
+	len = end - start;
+	word = malloc((len + 1) * sizeof(char));
 	if (!word)
 		return (NULL);
 	i = 0;
-	while (str[i] && str[i] != c)
+	while (i < len)
 	{
-		word[i] = str[i];
+		word[i] = str[start + i];
 		i++;
 	}
 	word[i] = '\0';
 	return (word);
 }
+
 
 static char	**freearr(char **arr, int i)
 {

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_av.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
+/*   Updated: 2025/07/17 09:09:35 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../cub3d.h"
 
 static int check_is_cub(char *file)
@@ -43,11 +55,13 @@ int parss(t_game *game, char **av)
         return (1);
     info_parss(av[1], game);
     if ((read_map_info(game, game->formap.file) == PARSE_FAILURE))
-		return (1); // crete free data function 
+		return (destroy_data(game), 1); // crete free data function
+    // print_map(game->formap.file);/// remove this dont forget.../ debag
     print_textures(&game->fortex); /// debag
     if (game->fortex.F) // debag
-	        printf("F color: R=%d G=%d B=%d\n", game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
+	        printf("\nF color: R=%d G=%d B=%d\n",game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
     if (game->fortex.C) // debag
-	        printf("C color: R=%d G=%d B=%d\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
+	        printf("C color: R=%d G=%d B=%d\n\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
+    print_map_pur(game->formap.map); // debagz
 	return (0);
 }
