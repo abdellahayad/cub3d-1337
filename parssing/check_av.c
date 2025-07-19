@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/18 17:03:33 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 15:52:27 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,26 @@
 
 static int check_is_cub(char *file)
 {
-    int     i;
-    int     len;
-    
-    len = ft_strlen(file);
-    i = 0;
-    if (len < 5)
-        return (1);
-    if (ft_strncmp(file + len - 4, ".cub", 4) != 0)
-        return (1);
-    while(i < len - 4)
-    {
-        if (file[i] == '.' && file[i+1] == 'c' &&
-            file[i+2] == 'u' && file[i+3] == 'b')
-            return (1);
-        i++;
-    }
-    return (0);
+	char	*ext;
+	char	*filename;
+
+	if (!file)
+		return (1);
+	filename = ft_strrchr(file, '/');
+	if (filename)
+		filename++;
+	else
+		filename = file;
+
+	if (ft_strlen(filename) < 5)
+		return (1);
+
+	ext = ft_strrchr(filename, '.');
+	if (!ext)
+		return (1);
+	if (ext[1] == 'c' && ext[2] == 'u' && ext[3] == 'b' && ext[4] == '\0')
+		return (0);
+	return (1);
 }
  
 int check_file(char *file)

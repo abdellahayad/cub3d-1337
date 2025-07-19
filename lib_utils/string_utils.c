@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:14 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 16:17:55 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 13:06:09 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,26 @@ char	*ft_strdup(const char *s1)
 	}
 	dest[i] = '\0';
 	return (dest);
+}
+
+int	is_file_blank(char **file)
+{
+	int	i;
+	int	j;
+
+	if (!file)
+		return (1);
+	i = 0;
+	while (file[i])
+	{
+		j = 0;
+		while (file[i][j])
+		{
+			if (!ft_whitespace(file[i][j]))
+				return (0);
+			j++;
+		}
+		i++;
+	}
+	return (1);
 }

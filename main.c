@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 09:31:26 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 14:47:48 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void f(){system("leaks cub3d");} // for leaks
 
 int main(int ac, char **av)
 {
-	atexit(f); // for leaks2
+	// atexit(f); // for leaks2
 	t_game  game;
 
 	if (ac != 2)

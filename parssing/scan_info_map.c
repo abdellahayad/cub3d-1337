@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 09:39:10 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 11:40:40 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ static int extract_map_info(t_game *game, char **map, int r, int c)
     }
     else if (map[r][c] == 'F' || map[r][c] == 'C')
     {
-        if (extratc_texture_color(&game->fortex, map[r]) == PARSE_FAILURE)
+        if (extratct_texture_color(&game->fortex, map[r]) == PARSE_FAILURE)
             return (ft_putendl_fd(ERR_TEX_COLOR, 2), PARSE_FAILURE);
     }
     else if (ft_isdigit(map[r][c]))

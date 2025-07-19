@@ -1,6 +1,6 @@
 NAME = cub3d
 COMP = cc
-FLAGS = -Wall -Wextra -Werror #-fsanitize=address
+FLAGS = -Wall -Wextra -Werror -fsanitize=address
 LIBS = -lmlx -framework OpenGL -framework AppKit
 
 SRC = main.c\
@@ -11,6 +11,7 @@ SRC = main.c\
 	lib_utils/print_error.c\
 	lib_utils/check_char_type.c\
 	lib_utils/ft_split.c\
+	lib_utils/string_utils2.c\
 	lib_utils/ft_atoi.c\
 	parssing/check_av.c\
 	parssing/info_parss.c\
@@ -21,6 +22,7 @@ SRC = main.c\
 	parssing/utils_parss.c\
 	parssing/parssing_map.c\
 	parssing/check_border_map.c\
+	parssing/verify_textures.c\
 	debag.c
 
 HEADER = cub3d.h get_next_line/get_next_line.h

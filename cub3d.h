@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/18 17:05:11 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 15:48:48 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"
 
-# define ussage_error "Usage: ./cube <map_file>\n"
+# define ussage_error "Error: Usage: ./cube <map_file>\n"
 # define cub3d_error "cub3d : error"
 # define error_malloc "Error : Failed to allocated"
 # define  error_init "Error: Failed to initialize game."
@@ -37,6 +37,18 @@
 # define ERR_TILE_SAFETY "Error: Unsafe tile detected in map"
 # define ERR_BORDER_INVALID "Error: Map borders are invalid"
 # define ERR_NO_PLAYER "Error: No valid player position found"
+# define ERR_MISSING_MAP "Error: Missing map!"
+# define ERR_EMPTY "Error: impty file.cub"
+# define ERR_TEX_NORTH "Error: Invalid north texture"
+# define ERR_TEX_SOUTH "Error: Invalid south texture"
+# define ERR_TEX_WEST "Error: Invalid west texture"
+# define ERR_TEX_EAST "Error: Invalid east texture"
+# define ERR_MISSING_TEX "Error: missing texture path (NO, SO, WE, or EA)"
+# define ERR_MISSING_COLOR "Error: missing ceiling or floor color"
+
+
+
+
 
 
 # define WIN_X 1000
@@ -97,7 +109,7 @@ void    init_info_map(t_formap *formap);
 void	init_fortex(t_fortex *fortex);
 char	*ft_strcpy(char *dst, const char *src);
 int     read_map_info(t_game *game, char **map);
-int     extratc_texture_color(t_fortex *fortex, char *line);
+int     extratct_texture_color(t_fortex *fortex, char *line);
 void	free_fortex(t_fortex *fortex);
 int		ft_isdigit(int c);
 int		ft_isprint(int c);
@@ -105,12 +117,15 @@ char	*ft_strdup(const char *s1);
 int		ft_whitespace(char c);
 char	**ft_split(char const *s, char c);
 int		ft_atoi(const char *str);
+char	*ft_strrchr(const char *s, int c);
 int     generate_map(t_formap  *formap, char **map, int r);
 size_t	big_map_line(t_formap *formap, int r);
 int		check_game_is_valid(t_game *game);
 int		is_valid_char(char c);
 int     check_border_map(t_formap *formap);
 int		is_mapch(char c);
+int     check_texture_format(t_game *game);
+int		is_file_blank(char **file);
 
 
 

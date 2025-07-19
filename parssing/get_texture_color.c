@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:05 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:10:06 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 11:40:36 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static int     *get_rgb_color(char *line)
     return (rgb);
 }
 
-int extratc_texture_color(t_fortex *fortex, char *line)
+int extratct_texture_color(t_fortex *fortex, char *line)
 {
 	int	*rgb;
     char type;

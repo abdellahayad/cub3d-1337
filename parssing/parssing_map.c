@@ -6,19 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:05:50 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/18 17:06:34 by aayad            ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parssing_map.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/17 11:05:50 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 16:19:45 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 12:21:42 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +62,6 @@ static int	check_surroundings(t_formap *formap, int i, int j)
 	return (PARSE_SUCCESS);
 }
 
-
 static  int check_tile_safety(t_formap *formap)
 {
     int     i;
@@ -121,8 +108,10 @@ static  int is_forbiden_char(t_formap *formap)
 
 int check_game_is_valid(t_game *game)
 {
+	if (is_file_blank(game->formap.file))
+		return (ft_putendl_fd(ERR_EMPTY, 2), PARSE_FAILURE);
     if (!game || !game->formap.map)
-        return (PARSE_FAILURE);
+        return (ft_putendl_fd(ERR_MISSING_MAP, 2), PARSE_FAILURE);
     if (is_forbiden_char(&game->formap) == PARSE_FAILURE)
         return (ft_putendl_fd(ERR_FORBIDDEN_CHAR, 2), PARSE_FAILURE);
     if (check_tile_safety(&game->formap) == PARSE_FAILURE)
@@ -131,5 +120,7 @@ int check_game_is_valid(t_game *game)
         return (ft_putendl_fd(ERR_BORDER_INVALID, 2), PARSE_FAILURE);
     if (find_player_position(&game->formap) == PARSE_FAILURE)
         return (ft_putendl_fd(ERR_NO_PLAYER, 2), PARSE_FAILURE);
+	if (check_texture_format(game) == PARSE_FAILURE)
+		return (PARSE_FAILURE);
     return (PARSE_SUCCESS);
 }
