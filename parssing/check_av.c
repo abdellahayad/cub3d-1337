@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:09:35 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/18 17:03:33 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,14 +38,14 @@ int check_file(char *file)
     int fd;
 
 	if (check_is_cub(file))
-		return (1); // return error message
+		return (ft_putendl_fd(ERR_NOT_CUB, 2), 1);
     fd = open(file, O_RDONLY);
     if (fd == -1)
-        return (1);  // return error message
+        return (ft_putendl_fd(ERR_OPEN_FAIL, 2),1);
     close (fd);
     fd  = open(file, O_DIRECTORY);
     if (fd >= 0)
-        return (close(fd), 1); // return error message
+        return (ft_putendl_fd(ERR_IS_DIR, 2), close(fd), 1);
     return (0);
 }
 
@@ -55,13 +55,15 @@ int parss(t_game *game, char **av)
         return (1);
     info_parss(av[1], game);
     if ((read_map_info(game, game->formap.file) == PARSE_FAILURE))
-		return (destroy_data(game), 1); // crete free data function
+		return (destroy_data(game), 1);
+    if (check_game_is_valid(game) == PARSE_FAILURE)
+        return (destroy_data(game), 1);
     // print_map(game->formap.file);/// remove this dont forget.../ debag
-    print_textures(&game->fortex); /// debag
-    if (game->fortex.F) // debag
-	        printf("\nF color: R=%d G=%d B=%d\n",game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
-    if (game->fortex.C) // debag
-	        printf("C color: R=%d G=%d B=%d\n\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
-    print_map_pur(game->formap.map); // debagz
+    // print_textures(&game->fortex); /// debag
+    // if (game->fortex.F) // debag
+	//         printf("\nF color: R=%d G=%d B=%d\n",game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
+    // if (game->fortex.C) // debag
+	//         printf("C color: R=%d G=%d B=%d\n\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
+    // print_map_pur(game->formap.map); // debagz
 	return (0);
 }

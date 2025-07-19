@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:16 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:10:17 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/18 16:55:21 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,15 +60,14 @@ int info_parss(char *file, t_game *game)
 
     game->formap.count = count_line(file);
     if (game->formap.count == -1)
-        return (ft_putendl_fd(error_oepn_file, 2), 2);
-
+        return (ft_putendl_fd(ERR_OPEN_FAIL, 2), 2);
     game->formap.file = malloc((game->formap.count + 1) * sizeof(char *));
     if (!game->formap.file)
         return (ft_putendl_fd(error_malloc, 2), 2);
 
     game->formap.fd = open(file, O_RDONLY);
     if (game->formap.fd < 0)
-        return (ft_putendl_fd(error_oepn_file, 2), 2);
+        return (ft_putendl_fd(ERR_OPEN_FAIL, 2), 2);
     get_map(game);
     close(game->formap.fd);
     return (0);

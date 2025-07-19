@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:55 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:09:56 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/17 16:19:16 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,26 +32,16 @@ static int count_lines(char **map, int r, t_formap *formap)
     formap->end_of_map = r;
     return (r - start_index);
 }
-int	get_game_map(t_formap *formap, int r)
+int get_game_map(t_formap *formap, int r)
 {
-	int		i;
-	int		j;
+	int	i;
 
-	i  = 0;
+	i = 0;
 	while (i < formap->HEI)
 	{
-		j = 0;
-		formap->map[i] = malloc(sizeof(char) * (formap->WID + 1));
+		formap->map[i] = ft_strdup(formap->file[r]);
 		if (!formap->map[i])
 			return (ft_putendl_fd(error_malloc, 2), PARSE_FAILURE);
-		while (formap->file[r][j] && formap->file[r][j] != '\n')
-		{
-			formap->map[i][j] = formap->file[r][j];
-			j++;
-		}
-		while (j < formap->WID)
-			formap->map[i][j++] = ' ';
-		formap->map[i][j] = '\0';
 		i++;
 		r++;
 	}
@@ -64,10 +54,9 @@ int generate_map(t_formap *formap, char **map, int r)
     formap->HEI = count_lines(map, r, formap);
     formap->map = malloc(sizeof(char *) * (formap->HEI + 1));
     if (!formap->map)
-
         return (ft_putendl_fd(error_malloc, 2), PARSE_FAILURE);
     formap->WID = big_map_line(formap, r);
 	if (get_game_map(formap, r) == PARSE_FAILURE)
 		return (PARSE_FAILURE);
-    return (0);
+    return (PARSE_SUCCESS);
 }

@@ -19,6 +19,8 @@ SRC = main.c\
 	parssing/get_texture_color.c\
 	parssing/create_map.c\
 	parssing/utils_parss.c\
+	parssing/parssing_map.c\
+	parssing/check_border_map.c\
 	debag.c
 
 HEADER = cub3d.h get_next_line/get_next_line.h

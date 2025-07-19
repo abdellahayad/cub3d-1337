@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:10:57 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 09:31:26 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void    init_game(t_game *game)
 	init_info_map(&game->formap);
 	init_fortex(&game->fortex);
 }
-void f(){system("leaks -c cub3d");} // for leaks
+void f(){system("leaks cub3d");} // for leaks
 
 int main(int ac, char **av)
 {
