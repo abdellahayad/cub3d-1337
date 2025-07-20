@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 15:48:48 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 18:44:37 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,6 @@
 
 
 
-
-
-
 # define WIN_X 1000
 # define WIN_Y 800
 
@@ -66,7 +63,7 @@ typedef struct s_formap
 	char		**map;
 	char	dir; // N , S , W , E
 	int		x;
-	int		y; 
+	int		y;
 
 } 				t_formap;
 
@@ -78,6 +75,8 @@ typedef struct s_fortex
 	char	*EA;
 	int		*F;
 	int		*C;
+	unsigned long C_HEX;
+	unsigned long F_HEX;
 }				t_fortex;
 typedef struct  s_game
 {

@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:05 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 11:40:36 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/20 20:09:53 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,41 @@ static int     *convert_rgb_strings_to_ints(char **rgb_split, int *rgb)
     return (rgb);
 }
 
+static int      is_validformat(char *line)
+{
+    int i;
+    int count;
+
+    count = 0;
+    i = 0;
+    if (!line || !line[i])
+        return (PARSE_FAILURE);
+    while (line[i])
+    {
+        if (line[i] == ',')
+            count++;
+        i++;
+    }
+    if (count != 2)
+        return (PARSE_FAILURE);
+    return (PARSE_SUCCESS);
+}
+static int      ft_digit(char *str)
+{
+    int    i;
+
+    i = 0;
+    if (!str || !str[i])
+        return (0);
+    while (str[i])
+    {
+        if (!ft_isdigit(str[i]))
+            return (0);
+        i++;
+    }    
+    return (1);
+}
+
 static int     *get_rgb_color(char *line)
 {
     char    **rgb_split;
@@ -55,7 +90,7 @@ static int     *get_rgb_color(char *line)
     if (!rgb_split)
         return (NULL);
     i = 0;
-    while (rgb_split[i])
+    while (ft_digit(rgb_split[i]))
         i++;
     if (i != 3)   
         return (destroy_tab((void **)rgb_split), NULL);
@@ -67,6 +102,7 @@ static int     *get_rgb_color(char *line)
     destroy_tab((void **)rgb_split);
     return (rgb);
 }
+
 
 int extratct_texture_color(t_fortex *fortex, char *line)
 {
@@ -82,6 +118,8 @@ int extratct_texture_color(t_fortex *fortex, char *line)
 	type = line[i];
 	while (line[i] == ' ' || line[i] == '\t')
 		i++;
+    if (is_validformat(line) == PARSE_FAILURE)
+        return (PARSE_FAILURE);
 	rgb = get_rgb_color(line + i + 1);
 	if (!rgb)
 		return (PARSE_FAILURE);

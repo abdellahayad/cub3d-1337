@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:05:50 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 12:21:42 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/19 20:27:58 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,25 +42,24 @@ static int	find_player_position(t_formap *formap)
 
 static int	check_surroundings(t_formap *formap, int i, int j)
 {
-	int	len;
-
 	if (i <= 0 || i >= formap->HEI - 1)
 		return (PARSE_FAILURE);
-	len = ft_strlen(formap->map[i]);
-	if (j <= 0 || j >= len - 1)
+	if (!formap->map[i - 1] || !formap->map[i + 1])
 		return (PARSE_FAILURE);
-
-	if (formap->map[i - 1][j] == ' ')
+	if ((int)ft_strlen(formap->map[i]) <= j + 1 ||
+		(int)ft_strlen(formap->map[i - 1]) <= j ||
+		(int)ft_strlen(formap->map[i + 1]) <= j)
 		return (PARSE_FAILURE);
-	if (formap->map[i + 1][j] == ' ')
+	if (j <= 0)
 		return (PARSE_FAILURE);
-	if (formap->map[i][j - 1] == ' ')
+	if (formap->map[i - 1][j] == ' ' ||
+		formap->map[i + 1][j] == ' ' ||
+		formap->map[i][j - 1] == ' ' ||
+		formap->map[i][j + 1] == ' ')
 		return (PARSE_FAILURE);
-	if (formap->map[i][j + 1] == ' ')
-		return (PARSE_FAILURE);
-
 	return (PARSE_SUCCESS);
 }
+
 
 static  int check_tile_safety(t_formap *formap)
 {

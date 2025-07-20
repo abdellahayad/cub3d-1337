@@ -1,4 +1,4 @@
-NAME = cub3d
+NAME = cub3D
 COMP = cc
 FLAGS = -Wall -Wextra -Werror -fsanitize=address
 LIBS = -lmlx -framework OpenGL -framework AppKit
