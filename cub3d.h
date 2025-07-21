@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 18:44:37 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/21 09:20:34 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@
 # define ERR_TEX_PATH "Error: Invalid texture path"
 # define ERR_TEX_COLOR "Error: Invalid texture color"
 # define ERR_GEN_MAP "Error: Failed to generate map"
-# define ERR_FORBIDDEN_CHAR "Error: Forbidden characters found in map"
 # define ERR_TILE_SAFETY "Error: Unsafe tile detected in map"
 # define ERR_BORDER_INVALID "Error: Map borders are invalid"
 # define ERR_NO_PLAYER "Error: No valid player position found"

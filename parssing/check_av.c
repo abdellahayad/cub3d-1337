@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 16:04:52 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/21 18:04:32 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,6 @@ int parss(t_game *game, char **av)
 	//         printf("\nF color: R=%d G=%d B=%d\n",game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
     // if (game->fortex.C) // debag
 	//         printf("C color: R=%d G=%d B=%d\n\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
-    // print_map_pur(game->formap.map); // debagz
+    // print_map_pur(game->formap.map); // debag
 	return (0);
 }
