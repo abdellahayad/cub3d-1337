@@ -1,4 +1,4 @@
-#include "cub3d.h"
+#include "../cub3d.h"
 
 static unsigned long convert_rgb_to_hex(int *rgb)
 {

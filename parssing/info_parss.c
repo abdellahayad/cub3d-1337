@@ -6,11 +6,11 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:16 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/18 16:55:21 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 10:01:15 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 static void get_map(t_game *game)
 {

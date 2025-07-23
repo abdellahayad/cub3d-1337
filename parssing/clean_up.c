@@ -6,11 +6,11 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:09:42 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 10:01:03 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 void    destroy_tab(void **tab)
 {
@@ -64,4 +64,13 @@ int	destroy_data(t_game *game)
 	free_fortex(&game->fortex);
 	free_map(game);
 	return (PARSE_FAILURE);
+}
+
+int	init_texture(void *mlx, t_teximg *tex, const char *path)
+{
+	tex->img = mlx_xpm_file_to_image(mlx, (char *)path, &tex->width, &tex->height);
+	if (tex->img == NULL)
+		exit (1);  // free and print error!
+	tex->addr = mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, 0);
+	return (1);
 }

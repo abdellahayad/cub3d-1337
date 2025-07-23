@@ -6,11 +6,11 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:55 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 16:19:16 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 10:01:07 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 static int count_lines(char **map, int r, t_formap *formap)
 {

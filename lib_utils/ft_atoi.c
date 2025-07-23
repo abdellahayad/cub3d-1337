@@ -6,11 +6,11 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:58 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:08:59 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 10:01:53 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 static int	get_sign(const char *str, int i)
 {

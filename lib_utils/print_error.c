@@ -6,11 +6,11 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:09 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/17 09:09:10 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 10:01:45 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 void	ft_putendl_fd(char *s, int fd)
 {

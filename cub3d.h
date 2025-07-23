@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/21 09:20:34 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 09:59:11 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@
 
 # define WIN_X 1000
 # define WIN_Y 800
+#define TEX_COUNT 5
 
 typedef struct s_formap
 {
@@ -66,6 +67,16 @@ typedef struct s_formap
 
 } 				t_formap;
 
+typedef struct s_teximg
+{
+	void	*img;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		width;
+	int		height;
+}	t_teximg;
+
 typedef struct s_fortex
 {
 	char	*NO;
@@ -74,6 +85,7 @@ typedef struct s_fortex
 	char	*EA;
 	int		*F;
 	int		*C;
+	int		**texture;
 	unsigned long C_HEX;
 	unsigned long F_HEX;
 }				t_fortex;
@@ -83,6 +95,7 @@ typedef struct  s_game
 	void		*win;
 	t_fortex 	fortex;
 	t_formap	formap;
+	t_teximg	teximg;
 }               t_game;
 
 typedef enum e_parse_status
@@ -105,6 +118,8 @@ int		destroy_data(t_game *game);
 int		info_parss(char *file, t_game *game);
 void    init_info_map(t_formap *formap);
 void	init_fortex(t_fortex *fortex);
+void    init_img(t_teximg *teximg);
+void    init_info(t_game *game);
 char	*ft_strcpy(char *dst, const char *src);
 int     read_map_info(t_game *game, char **map);
 int     extratct_texture_color(t_fortex *fortex, char *line);
@@ -124,6 +139,7 @@ int     check_border_map(t_formap *formap);
 int		is_mapch(char c);
 int     check_texture_format(t_game *game);
 int		is_file_blank(char **file);
+int		init_texture(void *mlx, t_teximg *tex, const char *path);
 
 
 

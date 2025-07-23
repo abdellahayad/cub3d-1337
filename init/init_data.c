@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/18 15:41:30 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/22 18:20:39 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,17 @@ void init_fortex(t_fortex *fortex)
     fortex->F = 0;
     fortex->C = 0;
 }
+
+void    init_img(t_teximg *teximg)
+{
+    teximg->img = NULL;
+    teximg->addr = NULL;
+    teximg->bpp = 0;
+    teximg->line_len = 0;
+    teximg->width = 0;
+    teximg->height = 0;
+}
+
 void    init_info_map(t_formap *formap)
 {
     formap->map = NULL;
@@ -34,4 +45,11 @@ void    init_info_map(t_formap *formap)
     formap->dir = 0;
     formap->x = 0;
     formap->y = 0;
+}
+
+void    init_info(t_game *game)
+{
+	init_info_map(&game->formap);
+	init_fortex(&game->fortex);
+	init_img(&game->teximg);
 }
