@@ -31,17 +31,17 @@ static int  check_is_xpm(char *path)
 
 static int  check_texture_file(char *path)
 {
-    // int     fd;
+    int     fd;
 
     if (check_is_xpm(path) == 1)
         return (1);
-    // fd = open(path, O_RDONLY);
-    // if (fd == -1)
-    //     return (1);
-    // close (fd);
-    // fd  = open(path, O_DIRECTORY);
-    // if (fd >= 0)
-    //     return (close(fd), 1);
+    fd = open(path, O_RDONLY);
+    if (fd == -1)
+        return (1);
+    close (fd);
+    fd  = open(path, O_DIRECTORY);
+    if (fd >= 0)
+        return (close(fd), 1);
     return (0);
 }
 

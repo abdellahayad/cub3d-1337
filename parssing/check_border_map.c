@@ -1,19 +1,21 @@
 #include "../cub3d.h"
 
-static int check_side_borders(char **map)
+static int	check_side_borders(char **map)
 {
-	int i;
-	int len;
+	int	i;
+	int	start;
+	int	end;
 
 	i = 0;
 	while (map[i])
 	{
-		len = ft_strlen(map[i]);
-		while (len > 0 && map[i][len - 1] == ' ')
-			len--;
-		if (len < 2 || map[i][len - 2] != '1')
-			return (PARSE_FAILURE);
-		if (map[i][0] != '1' && map[i][0] != ' ')
+		start = 0;
+		while (map[i][start] == ' ')
+			start++;
+		end = ft_strlen(map[i]) - 2;
+		while (end > 0 && map[i][end] == ' ')
+			end--;
+		if (map[i][start] != '1' || map[i][end] != '1')
 			return (PARSE_FAILURE);
 		i++;
 	}
@@ -38,7 +40,7 @@ static  int     check_top_and_bottom_rows(t_formap *formap)
     j = 0;
     while (bottom[j])
     {
-        if (bottom[j] != '1' && bottom[j] != ' ')
+        if (bottom[j] != '1' && bottom[j] != ' ' && bottom[j] != '\n')
             return (PARSE_FAILURE);
         j++;
     }

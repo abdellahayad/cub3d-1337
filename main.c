@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 09:55:33 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/24 09:54:52 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,32 @@
 int	*load_xpm_image(t_game *game, char *path)
 {
 	t_teximg	teximg;
-	int			*buffer = NULL;
-	// int			i;
-	// int			j;
+	int			*buffer;
+	int			*src;
+	int			i;
+	int			j;
 
 	init_texture(game, &teximg, path);
+	printf("Loading image %s (%dx%d)\n", path, teximg.width, teximg.height);
+	buffer = ft_calloc(1, sizeof(*buffer) * teximg.width * teximg.height);
+	if (!buffer)
+		return (NULL);
+	src = (int *)teximg.addr;
+	i = 0;
+	while (i < teximg.height)
+	{
+		j = 0;
+		while (j < teximg.width)
+		{
+			buffer[i * teximg.width + j] = src[i * teximg.line_len + j];
+			j++;
+	}
+	i++;
+}
+	mlx_destroy_image(game->mlx, teximg.img);
 	return (buffer);
 }
+
 
 int		init_game(t_game *game)
 {
@@ -59,7 +78,7 @@ void f(){system("leaks cub3D");} // for leaks
 
 int main(int ac, char **av)
 {
-	atexit(f); // for leaks2
+	// atexit(f); // for leaks2
 	t_game  game;
 
 	if (ac != 2)

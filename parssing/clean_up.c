@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 10:01:03 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 12:20:42 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,3 @@ int	destroy_data(t_game *game)
 	return (PARSE_FAILURE);
 }
 
-int	init_texture(void *mlx, t_teximg *tex, const char *path)
-{
-	tex->img = mlx_xpm_file_to_image(mlx, (char *)path, &tex->width, &tex->height);
-	if (tex->img == NULL)
-		exit (1);  // free and print error!
-	tex->addr = mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, 0);
-	return (1);
-}

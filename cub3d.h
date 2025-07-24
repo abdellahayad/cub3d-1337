@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 09:59:11 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 18:53:06 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,11 +70,12 @@ typedef struct s_formap
 typedef struct s_teximg
 {
 	void	*img;
-	char	*addr;
+	int		*addr;
 	int		bpp;
 	int		line_len;
 	int		width;
 	int		height;
+	int		endian;
 }	t_teximg;
 
 typedef struct s_fortex
@@ -138,6 +139,7 @@ int		is_valid_char(char c);
 int     check_border_map(t_formap *formap);
 int		is_mapch(char c);
 int     check_texture_format(t_game *game);
+void	*ft_calloc(size_t count, size_t size);
 int		is_file_blank(char **file);
 int		init_texture(void *mlx, t_teximg *tex, const char *path);
 

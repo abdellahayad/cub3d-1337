@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:55 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 10:01:07 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/23 10:57:48 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ static int count_lines(char **map, int r, t_formap *formap)
         j = 0;
         while (map[r][j] && ft_whitespace(map[r][j]))
             j++;
-        if (map[r][j] != '1')
-            break;
+        // if (map[r][j] != '1')
+        //     break;
         r++;
     }
     formap->end_of_map = r;
