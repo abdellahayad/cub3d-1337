@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/21 18:04:32 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/28 10:40:40 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int check_file(char *file)
     return (0);
 }
 
-int parss(t_game *game, char **av)
+int  parss(t_game *game, char **av)
 {
     if (check_file(av[1]))
         return (1);

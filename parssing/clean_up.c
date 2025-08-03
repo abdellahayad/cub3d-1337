@@ -6,11 +6,31 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 12:20:42 by aayad            ###   ########.fr       */
+/*   Updated: 2025/07/31 11:00:30 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+
+void	free_textures(t_game *game)
+{
+	int i;
+
+	if (!game->fortex.texture)
+		return ;
+	i = 0;
+	while (i < TEX_COUNT)
+	{
+		if (game->fortex.texture[i])
+		{
+			free(game->fortex.texture[i]);
+			game->fortex.texture[i] = NULL;
+		}
+		i++;
+	}
+	free(game->fortex.texture);
+	game->fortex.texture = NULL;
+}
 
 void    destroy_tab(void **tab)
 {
@@ -61,6 +81,7 @@ void free_map(t_game *game)
 
 int	destroy_data(t_game *game)
 {
+	free_textures(game);
 	free_fortex(&game->fortex);
 	free_map(game);
 	return (PARSE_FAILURE);

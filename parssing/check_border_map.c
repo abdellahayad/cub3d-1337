@@ -12,15 +12,18 @@ static int	check_side_borders(char **map)
 		start = 0;
 		while (map[i][start] == ' ')
 			start++;
-		end = ft_strlen(map[i]) - 2;
-		while (end > 0 && map[i][end] == ' ')
+
+		end = ft_strlen(map[i]) - 1;
+		while (end > 0 && (map[i][end] == ' ' || map[i][end] == '\n'))
 			end--;
 		if (map[i][start] != '1' || map[i][end] != '1')
 			return (PARSE_FAILURE);
+
 		i++;
 	}
 	return (PARSE_SUCCESS);
 }
+
 
 static  int     check_top_and_bottom_rows(t_formap *formap)
 {
