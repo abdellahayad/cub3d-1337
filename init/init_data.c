@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 19:00:42 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/15 16:14:41 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	init_texture(void *mlx, t_teximg *tex, const char *path)
 	tex->img = mlx_xpm_file_to_image(mlx, (char *)path, &tex->width, &tex->height);
 	if (!tex->img)
 		return (0);
-	tex->addr = (int *)mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, &tex->endian);
+	tex->addr = mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, &tex->endian);
 	if (!tex->addr)
 		return (0);
 	return (1);

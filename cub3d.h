@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 18:53:06 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/21 10:01:38 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <fcntl.h>
 # include <string.h>
 # include <stdio.h>
+# include <math.h>
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"
 
@@ -49,7 +50,23 @@
 
 # define WIN_X 1000
 # define WIN_Y 800
+# define move_speed 3.0
+# define rotate_speed 2 * (M_PI / 180)
 #define TEX_COUNT 5
+
+
+
+#define FOV_ANGLE 60 * (M_PI / 180)
+#define RAY_STEP (FOV_ANGLE / WIN_X)
+#define MAX_DEPTH 4
+# define TILE_SIZE 64
+#define COLLISION_BUFFER 0.2
+
+// for mini map
+#define MINIMAP_SCALE 0.1  // scale down the map size (20% of original)
+#define MINIMAP_TILE_SIZE (TILE_SIZE * MINIMAP_SCALE)
+#define MINIMAP_MARGIN 10  // margin from window corner
+#define MINIMAP_PLAYER_SIZE 5
 
 typedef struct s_formap
 {
@@ -70,7 +87,7 @@ typedef struct s_formap
 typedef struct s_teximg
 {
 	void	*img;
-	int		*addr;
+	char	*addr;
 	int		bpp;
 	int		line_len;
 	int		width;
@@ -90,6 +107,17 @@ typedef struct s_fortex
 	unsigned long C_HEX;
 	unsigned long F_HEX;
 }				t_fortex;
+
+typedef struct s_player
+{
+	double		x;
+	double		y;
+	int		move_dir;
+	int		move_side;
+	int		turn;
+	double 	rotate;
+}				t_player;
+
 typedef struct  s_game
 {
 	void		*mlx;
@@ -97,10 +125,13 @@ typedef struct  s_game
 	t_fortex 	fortex;
 	t_formap	formap;
 	t_teximg	teximg;
+	t_teximg	screen;
+	t_player	player;
 }               t_game;
 
 typedef enum e_parse_status
 {
+	
 	PARSE_CONTINUE = 0,
 	PARSE_SUCCESS = 1,
 	PARSE_FAILURE = -1,
@@ -142,6 +173,22 @@ int     check_texture_format(t_game *game);
 void	*ft_calloc(size_t count, size_t size);
 int		is_file_blank(char **file);
 int		init_texture(void *mlx, t_teximg *tex, const char *path);
+
+
+// ========render=========
+int game_loop(t_game *game);
+void raycasting(t_game *game);
+void draw_wall_slice(t_game *game, int x, double distance, double ray_angle);
+double vertical(t_game *game, double ray_angle);
+double horizontal(t_game *game, double ray_angle);
+double dist_between_two(double ax, double ay, double px, double py);
+int has_wall_at(t_game *game, double x, double y);
+double normalize_angle(double angle);
+void update_player_pos(t_game *game);
+int can_move(t_game *game, double newX, double newY);
+void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
+void draw_minimap(t_game *game);
+
 
 
 
