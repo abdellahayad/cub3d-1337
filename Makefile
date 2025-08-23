@@ -24,6 +24,9 @@ SRC = main.c\
 	parssing/check_border_map.c\
 	parssing/verify_textures.c\
 	render/raycast.c\
+	render/moves.c\
+	render/calc.c\
+	render/init.c\
 	debag.c
 
 HEADER = cub3d.h get_next_line/get_next_line.h

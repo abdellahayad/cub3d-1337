@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/21 10:01:38 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/23 13:50:42 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@
 
 
 
-# define WIN_X 1000
-# define WIN_Y 800
+# define WIN_X 1500
+# define WIN_Y 1500
 # define move_speed 3.0
 # define rotate_speed 2 * (M_PI / 180)
 #define TEX_COUNT 5
@@ -60,13 +60,13 @@
 #define RAY_STEP (FOV_ANGLE / WIN_X)
 #define MAX_DEPTH 4
 # define TILE_SIZE 64
-#define COLLISION_BUFFER 0.2
+#define COLLISION_BUFFER 5
 
 // for mini map
-#define MINIMAP_SCALE 0.1  // scale down the map size (20% of original)
-#define MINIMAP_TILE_SIZE (TILE_SIZE * MINIMAP_SCALE)
-#define MINIMAP_MARGIN 10  // margin from window corner
-#define MINIMAP_PLAYER_SIZE 5
+
+
+// for mouss 
+#define sensitivity 0.1 * (M_PI / 180)
 
 typedef struct s_formap
 {
@@ -116,7 +116,24 @@ typedef struct s_player
 	int		move_side;
 	int		turn;
 	double 	rotate;
+	int	is_down;
 }				t_player;
+
+typedef struct s_ray
+{
+    double distance;
+    double hit_x;
+    double hit_y;
+    int hit_vertical;
+	int is_down;
+	int is_up;
+	int is_right;
+	int is_left;
+	double wall_height;
+    int wall_top_pixel;
+	int wall_bottom_pixel;
+} t_ray;
+
 
 typedef struct  s_game
 {
@@ -176,18 +193,19 @@ int		init_texture(void *mlx, t_teximg *tex, const char *path);
 
 
 // ========render=========
-int game_loop(t_game *game);
-void raycasting(t_game *game);
-void draw_wall_slice(t_game *game, int x, double distance, double ray_angle);
-double vertical(t_game *game, double ray_angle);
-double horizontal(t_game *game, double ray_angle);
-double dist_between_two(double ax, double ay, double px, double py);
-int has_wall_at(t_game *game, double x, double y);
-double normalize_angle(double angle);
-void update_player_pos(t_game *game);
-int can_move(t_game *game, double newX, double newY);
+int		game_loop(t_game *game);
+void	raycasting(t_game *game);
+void	draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray);
+double	vertical(t_game *game, double ray_angle, t_ray *ray);
+double	horizontal(t_game *game, double ray_angle, t_ray *ray);
+double	dist_between_two(double ax, double ay, double px, double py);
+int		has_wall_at(t_game *game, double x, double y);
+double	normalize_angle(double angle);
+void	update_player_pos(t_game *game);
+int		can_move(t_game *game, double newX, double newY);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
-void draw_minimap(t_game *game);
+t_ray	init_ray(t_game *game, double ray_angle);
+// void draw_minimap(t_game *game);
 
 
 

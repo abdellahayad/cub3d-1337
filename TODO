@@ -1,7 +1,7 @@
 <!-- FOR ABDELLAH -->
 ADD TEXTURE
 
-FIX DOUBLE FREE IN HUGE MAP
+# FIX DOUBLE FREE IN HUGE MAP
 
 <!-- FOR RENDER -->
 Add minimap or player FOV visuals.
