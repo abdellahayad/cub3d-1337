@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/28 10:28:43 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/28 12:46:52 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@
 
 
 # define WIN_X 1200
-# define WIN_Y 1500
+# define WIN_Y 1200
 # define move_speed 6.0
 # define rotate_speed 2 * (M_PI / 180)
 #define TEX_COUNT 5
@@ -104,6 +104,8 @@ typedef struct s_fortex
 	int		*F;
 	int		*C;
 	int		**texture;
+	int		*width;
+	int		*height;
 	unsigned long C_HEX;
 	unsigned long F_HEX;
 }				t_fortex;

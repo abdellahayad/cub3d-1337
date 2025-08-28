@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/28 09:33:20 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/28 12:18:23 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ int	*load_xpm_image(t_game *game, char *path)
 			j++;
 		}
 		i++;
-		}
+	}
+	game->teximg = teximg;
 	// mlx_put_image_to_window(game->mlx, game->win, teximg.img, 0, 0);
 	mlx_destroy_image(game->mlx, teximg.img);
 	return (buffer);
@@ -68,6 +69,8 @@ int		init_game(t_game *game)
 	if (!game->win)
 		return (PARSE_FAILURE);
 	game->fortex.texture = malloc(TEX_COUNT * sizeof(*game->fortex.texture));
+	game->fortex.height = malloc(TEX_COUNT * sizeof(*game->fortex.height));
+	game->fortex.width = malloc(TEX_COUNT * sizeof(*game->fortex.width));
 	if (!game->fortex.texture)
 		return (PARSE_FAILURE);
 	i = 0;
@@ -75,9 +78,17 @@ int		init_game(t_game *game)
 		game->fortex.texture[i++] = NULL;
 
 	game->fortex.texture[0] = load_xpm_image(game, game->fortex.NO);
+	game->fortex.height[0] = game->teximg.height;
+	game->fortex.width[0] = game->teximg.width;
 	game->fortex.texture[1] = load_xpm_image(game, game->fortex.SO);
+	game->fortex.height[1] = game->teximg.height;
+	game->fortex.width[1] = game->teximg.width;
 	game->fortex.texture[2] = load_xpm_image(game, game->fortex.WE);
+	game->fortex.height[2] = game->teximg.height;
+	game->fortex.width[2] = game->teximg.width;
 	game->fortex.texture[3] = load_xpm_image(game, game->fortex.EA);
+	game->fortex.height[3] = game->teximg.height;
+	game->fortex.width[3] = game->teximg.width;
 	// init screen texture 
 	game->teximg.img = mlx_new_image(game->mlx, WIN_X, WIN_Y);
 	game->teximg.addr = mlx_get_data_addr(game->teximg.img, &game->teximg.bpp, &game->teximg.line_len, &game->teximg.endian);

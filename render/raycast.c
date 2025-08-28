@@ -30,18 +30,18 @@ void draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray)
 
 
     int *texture = game->fortex.texture[tex_id];
-    int tex_width = 64;
-    int tex_height = 64;
+    int tex_width = game->fortex.width[tex_id];
+	int tex_height = game->fortex.height[tex_id];
 
     double tex_x;
 	if (ray->hit_vertical)
 	{
-		double hit_pos = fmod(ray->hit_y, TILE_SIZE);
+		double hit_pos = fmod(ray->hit_y * (tex_width / TILE_SIZE), tex_width);
 		tex_x = hit_pos;
 	}
 	else 
 	{
-		double hit_pos = fmod(ray->hit_x, TILE_SIZE);
+		double hit_pos = fmod(ray->hit_x * (tex_width / TILE_SIZE), tex_width);
 		tex_x = hit_pos;
 	}
 
@@ -66,7 +66,7 @@ void draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray)
         }
         else
         {
-            my_mlx_pixel_put(game, x, y, 0x034D17); // floor
+            my_mlx_pixel_put(game, x, y, 0x8A9A5B); // floor
         }
 		y++;
     }
@@ -99,6 +99,13 @@ int game_loop(t_game *game)
 	raycasting(game);
 	// draw_minimap(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->teximg.img, 0, 0);
+	mlx_string_put(game->mlx, game->win, WIN_X - 220, WIN_Y - (WIN_Y - 10), 0x000000, "== CUB3D CONTROLS ==");
+	mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 30), 0x000000, "W: MOVE FORWARD");
+	mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 50), 0x000000, "S: MOVE BACKWARD");
+	mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 70), 0x000000, "A: MOVE LEFT");
+	mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 90), 0x000000, "D: MOVE RIGHT");
+	mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 110), 0x000000, ">: ROTATE RIGHT");
+	mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 130), 0x000000, "<: ROTATE RIGHT");
 	return (0);
 }
 
