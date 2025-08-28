@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/23 14:03:08 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/28 09:33:20 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,13 +48,13 @@ void init_player(t_game *game)
 	game->player.move_dir = 0;
 	game->player.turn = 0;
 	if (game->formap.dir == 'N')
-		game->player.rotate = 0 * (M_PI / 180);
-	else if (game->formap.dir == 'S')
-		game->player.rotate = 180 * (M_PI / 180);
-	else if (game->formap.dir == 'W')
 		game->player.rotate = 270 * (M_PI / 180);
-	else if (game->formap.dir == 'E')
+	else if (game->formap.dir == 'S')
 		game->player.rotate = 90 * (M_PI / 180);
+	else if (game->formap.dir == 'W')
+		game->player.rotate = 180 * (M_PI / 180);
+	else if (game->formap.dir == 'E')
+		game->player.rotate = 0 * (M_PI / 180);
 }
 
 int		init_game(t_game *game)

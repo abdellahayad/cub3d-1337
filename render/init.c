@@ -15,14 +15,17 @@ t_ray	init_ray(t_game *game, double ray_angle)
 	double	horz_dest;
 	double	vert_dest;
 	double	corrected_dist;
-
 	init_info_ray(&ray, ray_angle);
-	horz_dest = horizontal(game, ray_angle, &ray);
-	vert_dest = vertical(game, ray_angle, &ray);
+	t_ray	horz_ray = ray;
+	t_ray	vert_ray = ray;
+
+	horz_dest = horizontal(game, ray_angle, &horz_ray);
+	vert_dest = vertical(game, ray_angle, &vert_ray);
 	if (horz_dest < vert_dest)
-		ray.distance = horz_dest;
+		ray = horz_ray;
 	else
-		ray.distance = vert_dest;
+		ray = vert_ray;
+
 	corrected_dist = ray.distance * cos(ray_angle - game->player.rotate);
 	ray.wall_height = (TILE_SIZE / corrected_dist) * ((WIN_X / 2) / tan(FOV_ANGLE / 2));
 	ray.wall_top_pixel = (WIN_Y / 2) - (ray.wall_height / 2);

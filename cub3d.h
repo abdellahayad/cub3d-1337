@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/23 13:50:42 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/28 10:28:43 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@
 
 
 
-# define WIN_X 1500
+# define WIN_X 1200
 # define WIN_Y 1500
-# define move_speed 3.0
+# define move_speed 6.0
 # define rotate_speed 2 * (M_PI / 180)
 #define TEX_COUNT 5
 
@@ -130,8 +130,8 @@ typedef struct s_ray
 	int is_right;
 	int is_left;
 	double wall_height;
-    int wall_top_pixel;
-	int wall_bottom_pixel;
+    double wall_top_pixel;
+	double wall_bottom_pixel;
 } t_ray;
 
 
@@ -145,7 +145,6 @@ typedef struct  s_game
 	t_teximg	screen;
 	t_player	player;
 }               t_game;
-
 typedef enum e_parse_status
 {
 	

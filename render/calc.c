@@ -48,7 +48,8 @@ double	horizontal(t_game *game, double ray_angle, t_ray *ray)
 		{
 			ray->hit_x = ax;
 			ray->hit_y = ay;
-			return (dist_between_two(ax, ay, game->player.x, game->player.y));
+			ray->distance = dist_between_two(ax, ay, game->player.x, game->player.y);
+			return (ray->distance);
 		}
 		ax += ax_step;
 		ay += ay_step;
@@ -85,9 +86,10 @@ double	vertical(t_game *game, double ray_angle, t_ray *ray)
 			flag = 0;
 		if (has_wall_at(game, ax - flag, ay))
 		{
-			ray-> hit_x = ax;
-			ray-> hit_y = ay;
-			return (dist_between_two(ax, ay, game->player.x, game->player.y));
+			ray->hit_x = ax;
+			ray->hit_y = ay;
+			ray->distance = dist_between_two(ax, ay, game->player.x, game->player.y);
+			return (ray->distance);
 		}
 		ax += ax_step;
 		ay += ay_step;
