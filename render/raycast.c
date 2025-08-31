@@ -34,7 +34,7 @@ int game_loop(t_game *game)
     raycasting(game);
 
     game->teximg.frame_counter++;
-    if (game->teximg.frame_counter >= 10)
+    if (game->teximg.frame_counter >= 15)
     {
         game->teximg.current_frame = (game->teximg.current_frame + 1) % 2;
         game->teximg.frame_counter = 0;
