@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/28 11:49:40 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/30 18:24:22 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,39 @@
 
 void init_fortex(t_fortex *fortex)
 {
-    fortex->NO = NULL;
-    fortex->SO = NULL;
-    fortex->WE = NULL;
-    fortex->EA = NULL;
-    fortex->F = 0;
-    fortex->C = 0;
+	fortex->NO = NULL;
+	fortex->SO = NULL;
+	fortex->WE = NULL;
+	fortex->EA = NULL;
+	fortex->F = 0;
+	fortex->C = 0;
 }
 
 void    init_img(t_teximg *teximg)
 {
-    teximg->img = NULL;
-    teximg->addr = NULL;
-    teximg->bpp = 0;
-    teximg->line_len = 0;
-    teximg->width = 0;
-    teximg->height = 0;
-    teximg->endian = 0;
+	teximg->img = NULL;
+	teximg->addr = NULL;
+	teximg->bpp = 0;
+	teximg->line_len = 0;
+	teximg->width = 0;
+	teximg->height = 0;
+	teximg->endian = 0;
 }
 
 void    init_info_map(t_formap *formap)
 {
-    formap->map = NULL;
-    formap->file = NULL;
-    formap->path = NULL;
-    formap->fd = 0;
-    formap->count = 0;
-    formap->HEI = 0;
-    formap->WID = 0;
-    formap->end_of_map = 0;
-    formap->dir = 0;
-    formap->x = 0;
-    formap->y = 0;
+	formap->map = NULL;
+	formap->map2 = NULL;
+	formap->file = NULL;
+	formap->path = NULL;
+	formap->fd = 0;
+	formap->count = 0;
+	formap->HEI = 0;
+	formap->WID = 0;
+	formap->end_of_map = 0;
+	formap->dir = 0;
+	formap->x = 0;
+	formap->y = 0;
 }
 
 void    init_info(t_game *game)
@@ -54,13 +55,19 @@ void    init_info(t_game *game)
 	init_fortex(&game->fortex);
 	init_img(&game->teximg);
 }
-int	init_texture(void *mlx, t_teximg *tex, const char *path)
+int init_texture(t_game *game, t_teximg *tex, const char *path)
 {
-	tex->img = mlx_xpm_file_to_image(mlx, (char *)path, &tex->width, &tex->height);
+	tex->img = mlx_xpm_file_to_image(game->mlx, (char *)path,
+									 &tex->width, &tex->height);
 	if (!tex->img)
-		return (0);
-	tex->addr = mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, &tex->endian);
+		clean_exit(game);
+	tex->addr = mlx_get_data_addr(tex->img,
+								  &tex->bpp, &tex->line_len, &tex->endian);
 	if (!tex->addr)
-		return (0);
+	{
+		mlx_destroy_image(game->mlx, tex->img);
+		clean_exit(game);
+	}
 	return (1);
 }
+

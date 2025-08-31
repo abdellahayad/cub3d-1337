@@ -32,7 +32,8 @@ void print_map_pur(char **map)
         return;
     while (map[i])
     {
-        printf("%s\n", map[i]);
+        printf("%s", map[i]);
         i++;
     }
+    printf("\n");
 }

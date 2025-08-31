@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/28 12:46:52 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/31 11:20:12 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@
 
 
 
-# define WIN_X 1200
+# define WIN_X 2000
 # define WIN_Y 1200
 # define move_speed 6.0
 # define rotate_speed 2 * (M_PI / 180)
@@ -70,29 +70,34 @@
 
 typedef struct s_formap
 {
+	char	dir; // N , S , W , E
 	int		fd;
 	int		HEI;
 	int		WID;
-	int		count;
-	char	**file;
-	char 	*path;
-	int		end_of_map;
-	char		**map;
-	char	dir; // N , S , W , E
 	int		x;
 	int		y;
-
+	int		end_of_map;
+	int		count;
+	char 	*path;
+	char		**map2;
+	char	**file;
+	char		**map;
 } 				t_formap;
 
 typedef struct s_teximg
 {
-	void	*img;
-	char	*addr;
 	int		bpp;
 	int		line_len;
 	int		width;
 	int		height;
 	int		endian;
+	int		current_frame;
+	int		frame_counter;
+	int		h[2];
+	int		w[2];
+	char	*addr;
+	void	*img;
+	void    *frames[2];
 }	t_teximg;
 
 typedef struct s_fortex
@@ -190,7 +195,9 @@ int		is_mapch(char c);
 int     check_texture_format(t_game *game);
 void	*ft_calloc(size_t count, size_t size);
 int		is_file_blank(char **file);
-int		init_texture(void *mlx, t_teximg *tex, const char *path);
+int		init_texture(t_game *game, t_teximg *tex, const char *path);
+char	**make_rectangular_map(char **map);
+
 
 
 // ========render=========
@@ -206,6 +213,9 @@ void	update_player_pos(t_game *game);
 int		can_move(t_game *game, double newX, double newY);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
+void	clean_exit(t_game *game);
+void	draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray);
+
 // void draw_minimap(t_game *game);
 
 

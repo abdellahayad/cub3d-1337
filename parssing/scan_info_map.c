@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 10:01:22 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/30 16:35:45 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ static int extract_texture_path(t_fortex *fortex, char *line)
     else
         return (free(path), PARSE_FAILURE);
     return (PARSE_SUCCESS);
-} 
+}
 
 static int extract_map_info(t_game *game, char **map, int r, int c)
 {

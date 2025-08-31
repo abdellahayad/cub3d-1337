@@ -3,34 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   clean_up.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/23 12:37:15 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/30 18:44:39 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-// void	free_textures(t_game *game)
-// {
-// 	int i;
+static void	free_textures(t_game *game)
+{
+	int i;
 
-// 	if (!game->fortex.texture)
-// 		return ;
-// 	i = 0;
-// 	while (i < TEX_COUNT)
-// 	{
-// 		if (game->fortex.texture[i])
-// 		{
-// 			free(game->fortex.texture[i]);
-// 			game->fortex.texture[i] = NULL;
-// 		}
-// 		i++;
-// 	}
-// 	free(game->fortex.texture);
-// 	game->fortex.texture = NULL;
-// }
+	if (!game->fortex.texture)
+		return ;
+	i = 0;
+	while (i < TEX_COUNT)
+	{
+		if (game->fortex.texture[i])
+		{
+			free(game->fortex.texture[i]);
+			game->fortex.texture[i] = NULL;
+		}
+		i++;
+	}
+	if (game->teximg.img)
+	game->fortex.texture = NULL;
+	free(game->fortex.height);
+	free(game->fortex.width);
+	game->fortex.height = NULL;
+	game->fortex.width = NULL;
+}
+
 
 void    destroy_tab(void **tab)
 {
@@ -77,6 +82,8 @@ void free_map(t_game *game)
 		destroy_tab((void **)game->formap.file);
 	if (game->formap.map)
 		destroy_tab((void **)game->formap.map);
+	if (game->formap.map2)
+		destroy_tab((void **)game->formap.map2);
 }
 
 int	destroy_data(t_game *game)
@@ -87,3 +94,14 @@ int	destroy_data(t_game *game)
 	return (PARSE_FAILURE);
 }
 
+void	clean_exit(t_game *game)
+{
+	if (!game)
+		exit(EXIT_FAILURE);
+	if (game->screen.img)
+		mlx_destroy_image(game->mlx, game->screen.img);
+	if (game->win)
+		mlx_destroy_window(game->mlx, game->win);
+	destroy_data(game);
+	exit(EXIT_FAILURE);
+}

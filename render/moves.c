@@ -13,10 +13,10 @@ int	can_move(t_game *game, double newX, double newY)
 	mapY2 = (int)((newY + COLLISION_BUFFER) / TILE_SIZE);
 	if (mapX1 < 0 || mapY1 < 0 || mapX2 >= game->formap.WID || mapY2 >= game->formap.HEI)
 		return (0);
-	if (game->formap.map[mapY1][mapX1] == '1' ||
-		game->formap.map[mapY1][mapX2] == '1' ||
-		game->formap.map[mapY2][mapX1] == '1' ||
-		game->formap.map[mapY2][mapX2] == '1')
+	if (game->formap.map2[mapY1][mapX1] == '1' ||
+		game->formap.map2[mapY1][mapX2] == '1' ||
+		game->formap.map2[mapY2][mapX1] == '1' ||
+		game->formap.map2[mapY2][mapX2] == '1')
 		return (0);
 	return (1);
 }

@@ -9,7 +9,7 @@ int has_wall_at(t_game *game, double x, double y)
 
 	map_x = (int)(x / TILE_SIZE);
 	map_y = (int)(y / TILE_SIZE);
-	return (game->formap.map[map_y][map_x] == '1');
+	return (game->formap.map2[map_y][map_x] == '1');
 }
 
 double	dist_between_two(double ax, double ay, double px, double py)

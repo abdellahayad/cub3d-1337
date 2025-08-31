@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_av.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/15 15:50:59 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:09:07 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int check_is_cub(char *file)
 		return (0);
 	return (1);
 }
- 
+
 int check_file(char *file)
 {
     int fd;
@@ -52,21 +52,25 @@ int check_file(char *file)
     return (0);
 }
 
-int  parss(t_game *game, char **av)
+
+int parss(t_game *game, char **av)
 {
+    char **tmp;
+
     if (check_file(av[1]))
         return (1);
     info_parss(av[1], game);
-    if ((read_map_info(game, game->formap.file) == PARSE_FAILURE))
-		return (destroy_data(game), 1);
+    if (read_map_info(game, game->formap.file) == PARSE_FAILURE)
+        return (destroy_data(game), 1);
     if (check_game_is_valid(game) == PARSE_FAILURE)
         return (destroy_data(game), 1);
-    // print_map(game->formap.file);/// remove this dont forget.../ debag
-    // print_textures(&game->fortex); /// debag
-    // if (game->fortex.F) // debag
-	//         printf("\nF color: R=%d G=%d B=%d\n",game->fortex.F[0], game->fortex.F[1], game->fortex.F[2]);
-    // if (game->fortex.C) // debag
-	//         printf("C color: R=%d G=%d B=%d\n\n", game->fortex.C[0], game->fortex.C[1], game->fortex.C[2]);
-    // print_map_pur(game->formap.map); // debag
-	return (0);
+    tmp = make_rectangular_map(game->formap.map);
+    if (!tmp)
+        return (destroy_data(game), 1);
+    if (game->formap.map2)
+        destroy_data(game);
+    game->formap.map2 = tmp;
+    print_map_pur(game->formap.map2);
+    return (0);
 }
+
