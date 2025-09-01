@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   format_map.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/31 19:52:22 by aayad             #+#    #+#             */
+/*   Updated: 2025/09/01 11:16:22 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../cub3d.h"
 
-static void free_map(char **map, int rows)
+static void	free_map(char **map, int rows)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < rows)
@@ -13,48 +25,58 @@ static void free_map(char **map, int rows)
 	free(map);
 }
 
-static void fill_map_line(char *new_line, char *old_line, int max_width)
+static void	fill_map_line(char *new_line, char *old_line, int max_width)
 {
-    int j;
-    int line_len;
-    int has_newline;
+	int	j;
+	int	line_len;
+	int	has_newline;
 
-    line_len = strlen(old_line);
-    has_newline = (line_len > 0 && old_line[line_len - 1] == '\n');
-    if (has_newline)
-        line_len--;
-    j = 0;
-    while (j < line_len)
-    {
-        new_line[j] = (old_line[j] == ' ') ? '1' : old_line[j];
-        j++;
-    }
-    while (j < max_width)
-    {
-        new_line[j] = '1';
-        j++;
-    }
-    if (has_newline)
-        new_line[j++] = '\n';
-    new_line[j] = '\0';
+	line_len = strlen(old_line);
+	has_newline = (line_len > 0 && old_line[line_len - 1] == '\n');
+	if (has_newline)
+		line_len--;
+	j = 0;
+	while (j < line_len)
+	{
+		if (old_line[j] == ' ')
+			new_line[j] = '1';
+		else
+			new_line[j] = old_line[j];
+		j++;
+	}
+	while (j < max_width)
+	{
+		new_line[j] = '1';
+		j++;
+	}
+	// if (has_newline)
+	// 	new_line[j++] = '\n';
+	new_line[j] = '\0';
 }
 
-char **make_rectangular_map(char **map)
+static void	get_dimensions(char **map, int *height, int *max_width)
 {
-	int i;
-	int j;
-	int height;
-	int max_width;
-	char **new_map;
+	int	j;
 
-	height = 0;
-	max_width = 0;
-	while (map[height])
+	*height = 0;
+	*max_width = 0;
+	while (map[*height])
 	{
-		if ((j = strlen(map[height])) > max_width)
-			max_width = j;
-		height++;
+		j = strlen(map[*height]);
+		if (j > *max_width)
+			*max_width = j;
+		(*height)++;
 	}
+}
+
+char	**make_rectangular_map(char **map)
+{
+	int		i;
+	int		height;
+	int		max_width;
+	char	**new_map;
+
+	get_dimensions(map, &height, &max_width);
 	new_map = malloc(sizeof(char *) * (height + 1));
 	if (!new_map)
 		return (NULL);

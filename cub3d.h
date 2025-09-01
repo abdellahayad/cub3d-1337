@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 11:20:12 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/01 10:40:56 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -177,7 +177,7 @@ void    init_img(t_teximg *teximg);
 void    init_info(t_game *game);
 char	*ft_strcpy(char *dst, const char *src);
 int     read_map_info(t_game *game, char **map);
-int     extratct_texture_color(t_fortex *fortex, char *line);
+int     extract_texture_color(t_fortex *fortex, char *line);
 void	free_fortex(t_fortex *fortex);
 int		ft_isdigit(int c);
 int		ft_isprint(int c);
@@ -197,14 +197,22 @@ void	*ft_calloc(size_t count, size_t size);
 int		is_file_blank(char **file);
 int		init_texture(t_game *game, t_teximg *tex, const char *path);
 char	**make_rectangular_map(char **map);
+int		is_texture_line(char *line, int c);
+void	free_textures(t_game *game);
+int     ft_digit(char *str);
+int		is_player(char c);
+int		assign_floor_color(t_fortex *fortex, int *rgb);
+int		assign_ceiling_color(t_fortex *fortex, int *rgb);
+
+
+
 
 
 
 // ========render=========
 int		game_loop(t_game *game);
 void	raycasting(t_game *game);
-void	draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray);
-double	vertical(t_game *game, double ray_angle, t_ray *ray);
+double  vertical(t_game *game, double ray_angle, t_ray *ray);
 double	horizontal(t_game *game, double ray_angle, t_ray *ray);
 double	dist_between_two(double ax, double ay, double px, double py);
 int		has_wall_at(t_game *game, double x, double y);
@@ -214,7 +222,7 @@ int		can_move(t_game *game, double newX, double newY);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
 void	clean_exit(t_game *game);
-void	draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray);
+void	draw_wall_slice(t_game *game, int x, t_ray *ray);
 
 // void draw_minimap(t_game *game);
 

@@ -6,13 +6,13 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 09:35:42 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 09:35:59 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/01 10:39:09 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-void draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray)
+void draw_wall_slice(t_game *game, int x, t_ray *ray)
 {
 	int tex_id;
 

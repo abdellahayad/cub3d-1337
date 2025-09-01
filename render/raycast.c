@@ -20,7 +20,7 @@ void raycasting(t_game *game)
 	{
 		ray = init_ray(game, ray_angle);
 		// hna dir texture
-		draw_wall_slice(game, x, ray_angle, &ray);
+		draw_wall_slice(game, x, &ray);
 		// 
 		ray_angle += FOV_ANGLE / WIN_X;
 		ray_angle = normalize_angle(ray_angle);
@@ -39,7 +39,6 @@ int game_loop(t_game *game)
         game->teximg.current_frame = (game->teximg.current_frame + 1) % 2;
         game->teximg.frame_counter = 0;
     }
-
     mlx_clear_window(game->mlx, game->win);
     mlx_put_image_to_window(game->mlx, game->win,
         game->teximg.img, 0, 0);
@@ -47,7 +46,6 @@ int game_loop(t_game *game)
         game->teximg.frames[game->teximg.current_frame],
 		(WIN_X - game->teximg.w[game->teximg.current_frame]) / 2,
 		WIN_Y - game->teximg.h[game->teximg.current_frame]);
-
     mlx_string_put(game->mlx, game->win, WIN_X - 220, WIN_Y - (WIN_Y - 10), 0x000000, "== CUB3D CONTROLS ==");
     mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 30), 0x000000, "W: MOVE FORWARD");
     mlx_string_put(game->mlx, game->win, WIN_X - 200, WIN_Y - (WIN_Y - 50), 0x000000, "S: MOVE BACKWARD");

@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 11:48:55 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/01 10:38:28 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,7 +155,7 @@ int mouse_move(int x, int y, t_game *game)
 
     // if (last_x == -1)
     //     last_x = x;
-
+	(void)y;
     dx = x - last_x;
     last_x = x;
 
@@ -182,8 +182,6 @@ void init_frame(t_teximg *img, t_game *game)
 int main(int ac, char **av)
 {
 	t_game  game;
-	int		w;
-	int		h;
 
 	atexit(f);
 	if (ac != 2)

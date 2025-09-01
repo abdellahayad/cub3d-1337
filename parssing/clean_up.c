@@ -6,50 +6,25 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/30 18:44:39 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/31 14:38:52 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-static void	free_textures(t_game *game)
+void	destroy_tab(void **tab)
 {
-	int i;
+	int	i;
 
-	if (!game->fortex.texture)
+	if (!tab)
 		return ;
 	i = 0;
-	while (i < TEX_COUNT)
+	while (tab[i])
 	{
-		if (game->fortex.texture[i])
-		{
-			free(game->fortex.texture[i]);
-			game->fortex.texture[i] = NULL;
-		}
+		free(tab[i]);
 		i++;
 	}
-	if (game->teximg.img)
-	game->fortex.texture = NULL;
-	free(game->fortex.height);
-	free(game->fortex.width);
-	game->fortex.height = NULL;
-	game->fortex.width = NULL;
-}
-
-
-void    destroy_tab(void **tab)
-{
-    int i;
-
-    if (!tab)
-        return ;
-    i = 0;
-    while (tab[i])
-    {
-        	free(tab[i]);
-        i++;
-    }
-    free(tab);
+	free(tab);
 }
 
 void	free_fortex(t_fortex *fortex)
@@ -74,7 +49,7 @@ void	free_fortex(t_fortex *fortex)
 	fortex->EA = NULL;
 }
 
-void free_map(t_game *game)
+void	free_map(t_game *game)
 {
 	if (game->formap.fd > 0)
 		close(game->formap.fd);
@@ -88,7 +63,7 @@ void free_map(t_game *game)
 
 int	destroy_data(t_game *game)
 {
-	// free_textures(game);
+	free_textures(game);
 	free_fortex(&game->fortex);
 	free_map(game);
 	return (PARSE_FAILURE);
