@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 10:37:20 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:27:04 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,13 @@ int	*load_xpm_image(t_game *game, char *path)
 	return (buffer);
 }
 
-void init_player(t_game *game)
+void	init_player(t_game *game)
 {
-	game->teximg.img = mlx_new_image(game->mlx, WIN_X, WIN_Y);
-	game->teximg.addr = mlx_get_data_addr(game->teximg.img, &game->teximg.bpp, &game->teximg.line_len, &game->teximg.endian);
-	game->teximg.width = WIN_X;
-	game->teximg.height = WIN_Y;
+	game->screen.img = mlx_new_image(game->mlx, WIN_X, WIN_Y);
+	game->screen.addr = mlx_get_data_addr(game->screen.img,
+			&game->screen.bpp, &game->screen.line_len, &game->screen.endian);
+	game->screen.width = WIN_X;
+	game->screen.height = WIN_Y;
 	game->player.x = (game->formap.x + 0.5) * TILE_SIZE;
 	game->player.y = (game->formap.y + 0.5) * TILE_SIZE;
 	game->player.move_dir = 0;
@@ -61,7 +62,7 @@ void init_player(t_game *game)
 		game->player.rotate = 0 * (M_PI / 180);
 }
 
-int		init_game(t_game *game)
+int	init_game(t_game *game)
 {
 	int		i;
 
@@ -95,17 +96,16 @@ int		init_game(t_game *game)
 	return (PARSE_SUCCESS);
 }
 
-
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color)
 {
-	char *dst;
+	char	*dst;
 
-	if (x < 0 || y < 0 || x >= WIN_X|| y >= WIN_Y)
+	if (x < 0 || y < 0 || x >= WIN_X || y >= WIN_Y)
 		return ;
-	dst = game->teximg.addr + (y * game->teximg.line_len + x * (game->teximg.bpp / 8));
+	dst = game->screen.addr
+		+ (y * game->screen.line_len + x * (game->screen.bpp / 8));
 	*(unsigned int *)dst = color;
 }
-
 
 int	keypress(int keycode, t_game *game)
 {
@@ -129,7 +129,7 @@ int	keypress(int keycode, t_game *game)
 	return (0);
 }
 
-int key_release(int keycode, t_game *game)
+int	key_release(int keycode, t_game *game)
 {
 	if (keycode == 126 || keycode == 125 || keycode == 13 || keycode == 1)
 		game->player.move_dir = 0;
@@ -140,52 +140,47 @@ int key_release(int keycode, t_game *game)
 	return (0);
 }
 
-int mouse_move(int x, int y, t_game *game)
+int	mouse_move(int x, int y, t_game *game)
 {
-    static int last_x = -1;
-    int dx;
+	static int	last_x;
+	int			dx;
 
+	last_x = -1;
 	(void)y;
-    if (x < 0 || x >= WIN_X)
-    {
-        last_x = -1;
-        return 0;
-    }
-    if (last_x == -1)
-    {
-        last_x = x; 
-        return 0;
-    }
-    dx = x - last_x;
-    last_x = x;
-    game->player.rotate += sensitivity * dx;
-
-    if (game->player.rotate > 2 * M_PI)
-        game->player.rotate -= 2 * M_PI;
-    else if (game->player.rotate < 0)
-        game->player.rotate += 2 * M_PI;
-
-    return 0;
+	if (x < 0 || x >= WIN_X)
+	{
+		last_x = -1;
+		return (0);
+	}
+	if (last_x == -1)
+	{
+		last_x = x;
+		return (0);
+	}
+	dx = x - last_x;
+	last_x = x;
+	game->player.rotate += sensitivity * dx;
+	if (game->player.rotate > 2 * M_PI)
+		game->player.rotate -= 2 * M_PI;
+	else if (game->player.rotate < 0)
+		game->player.rotate += 2 * M_PI;
+	return (0);
 }
 
-
-void f(){system("leaks -q cub3D");}
-
-void init_frame(t_teximg *img, t_game *game)
+void	init_frame(t_teximg *img, t_game *game)
 {
-	img->frames[0] = mlx_xpm_file_to_image(game->mlx, "textures/1.xpm", &img->w[0], &img->h[0]);
-	img->frames[1] = mlx_xpm_file_to_image(game->mlx, "textures/2.xpm", &img->w[1], &img->h[1]);
+	img->frames[0] = mlx_xpm_file_to_image(game->mlx,
+			"textures/1.xpm", &img->w[0], &img->h[0]);
+	img->frames[1] = mlx_xpm_file_to_image(game->mlx,
+			"textures/2.xpm", &img->w[1], &img->h[1]);
 	img->current_frame = 0;
-    img->frame_counter = 0;
+	img->frame_counter = 0;
 }
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_game  game;
-	int		w;
-	int		h;
+	t_game	game;
 
-	atexit(f);
 	if (ac != 2)
 		return (ft_putstr_fd(ussage_error, 2), 1);
 	init_info(&game);
@@ -193,14 +188,13 @@ int main(int ac, char **av)
 		return (1);
 	if (init_game(&game) == PARSE_FAILURE)
 		return (destroy_data(&game), 1);
-
-	init_frame(&game.teximg, &game);	
+	init_frame(&game.teximg, &game);
 	mlx_hook(game.win, 2, 1L<<0, keypress, &game);
 	mlx_hook(game.win, 3, 1L<<1, key_release, &game);
 	if (BONUS)
 		mlx_hook(game.win, 6, 1L<<6, mouse_move, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
-	mlx_put_image_to_window(game.mlx, game.win, game.teximg.img, 0, 0);
+	mlx_put_image_to_window(game.mlx, game.win, game.screen.img, 0, 0);
 	mlx_loop(game.mlx);
 	destroy_data(&game);
 	return (0);

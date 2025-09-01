@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 10:03:26 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:16:15 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define CUB3D_H
 
 # ifndef BONUS
-# define BONUS 1
+#  define BONUS 1
 # endif
 
 # include <fcntl.h>
@@ -75,19 +75,19 @@
 
 typedef struct s_formap
 {
-	char	dir; // N , S , W , E
-	int		fd;
-	int		HEI;
-	int		WID;
-	int		x;
-	int		y;
-	int		end_of_map;
-	int		count;
-	char 	*path;
+	char		dir; // N , S , W , E
+	int			fd;
+	int			HEI;
+	int			WID;
+	int			x;
+	int			y;
+	int			end_of_map;
+	int			count;
+	char 		*path;
 	char		**map2;
-	char	**file;
+	char		**file;
 	char		**map;
-} 				t_formap;
+}	t_formap;
 
 typedef struct s_teximg
 {
@@ -107,59 +107,58 @@ typedef struct s_teximg
 
 typedef struct s_fortex
 {
-	char	*NO;
-	char	*SO;
-	char	*WE;
-	char	*EA;
-	int		*F;
-	int		*C;
-	int		**texture;
-	int		*width;
-	int		*height;
-	unsigned long C_HEX;
-	unsigned long F_HEX;
+	char			*NO;
+	char			*SO;
+	char			*WE;
+	char			*EA;
+	int				*F;
+	int				*C;
+	int				*width;
+	int				*height;
+	unsigned long	C_HEX;
+	unsigned long	F_HEX;
+	int				**texture;
 }				t_fortex;
 
 typedef struct s_player
 {
-	double		x;
-	double		y;
 	int		move_dir;
 	int		move_side;
 	int		turn;
-	double 	rotate;
-	int	is_down;
+	int		is_down;
+	double	x;
+	double	y;
+	double	rotate;
 }				t_player;
 
 typedef struct s_ray
 {
-    double distance;
-    double hit_x;
-    double hit_y;
-    int hit_vertical;
-	int is_down;
-	int is_up;
-	int is_right;
-	int is_left;
-	double wall_height;
-    double wall_top_pixel;
-	double wall_bottom_pixel;
-} t_ray;
+	int		hit_vertical;
+	int		is_down;
+	int		is_up;
+	int		is_right;
+	int		is_left;
+	double	distance;
+	double	hit_x;
+	double	hit_y;
+	double	wall_height;
+	double	wall_top_pixel;
+	double	wall_bottom_pixel;
+}	t_ray;
 
-
-typedef struct  s_game
+typedef struct s_game
 {
 	void		*mlx;
 	void		*win;
-	t_fortex 	fortex;
+	t_fortex	fortex;
 	t_formap	formap;
 	t_teximg	teximg;
 	t_teximg	screen;
 	t_player	player;
-}               t_game;
+}	t_game;
+
 typedef enum e_parse_status
 {
-	
 	PARSE_CONTINUE = 0,
 	PARSE_SUCCESS = 1,
 	PARSE_FAILURE = -1,
@@ -167,22 +166,22 @@ typedef enum e_parse_status
 }	t_parse_status;
 
 char	*get_next_line(int fd);
-int     check_file(char *file);
+int		check_file(char *file);
 size_t	ft_strlen(const char *str);
 void	ft_putstr_fd(char *s, int fd);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
-int 	parss(t_game *game, char **av);
+int		parss(t_game *game, char **av);
 void	ft_putendl_fd(char *s, int fd);
-void    destroy_tab(void **tab);
+void	destroy_tab(void **tab);
 int		destroy_data(t_game *game);
 int		info_parss(char *file, t_game *game);
-void    init_info_map(t_formap *formap);
+void	init_info_map(t_formap *formap);
 void	init_fortex(t_fortex *fortex);
-void    init_img(t_teximg *teximg);
-void    init_info(t_game *game);
+void	init_img(t_teximg *teximg);
+void	init_info(t_game *game);
 char	*ft_strcpy(char *dst, const char *src);
-int     read_map_info(t_game *game, char **map);
-int     extratct_texture_color(t_fortex *fortex, char *line);
+int		read_map_info(t_game *game, char **map);
+int		extract_texture_color(t_fortex *fortex, char *line);
 void	free_fortex(t_fortex *fortex);
 int		ft_isdigit(int c);
 int		ft_isprint(int c);
@@ -191,24 +190,25 @@ int		ft_whitespace(char c);
 char	**ft_split(char const *s, char c);
 int		ft_atoi(const char *str);
 char	*ft_strrchr(const char *s, int c);
-int     generate_map(t_formap  *formap, char **map, int r);
+int		generate_map(t_formap *formap, char **map, int r);
 size_t	big_map_line(t_formap *formap, int r);
 int		check_game_is_valid(t_game *game);
 int		is_valid_char(char c);
-int     check_border_map(t_formap *formap);
+int		check_border_map(t_formap *formap);
 int		is_mapch(char c);
-int     check_texture_format(t_game *game);
+int		check_texture_format(t_game *game);
 void	*ft_calloc(size_t count, size_t size);
 int		is_file_blank(char **file);
 int		init_texture(t_game *game, t_teximg *tex, const char *path);
 char	**make_rectangular_map(char **map);
-
-
-
-// ========render=========
+int		is_texture_line(char *line, int c);
+void	free_textures(t_game *game);
+int		ft_digit(char *str);
+int		is_player(char c);
+int		assign_floor_color(t_fortex *fortex, int *rgb);
+int		assign_ceiling_color(t_fortex *fortex, int *rgb);
 int		game_loop(t_game *game);
 void	raycasting(t_game *game);
-void	draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray);
 double	vertical(t_game *game, double ray_angle, t_ray *ray);
 double	horizontal(t_game *game, double ray_angle, t_ray *ray);
 double	dist_between_two(double ax, double ay, double px, double py);
@@ -219,17 +219,10 @@ int		can_move(t_game *game, double newX, double newY);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
 void	clean_exit(t_game *game);
-void	draw_wall_slice(t_game *game, int x, double ray_angle, t_ray *ray);
-
-// void draw_minimap(t_game *game);
-
-
-
-
+void	draw_wall_slice(t_game *game, int x, t_ray *ray);
 ///=======debg========
-void print_textures(t_fortex *fortex);
-void print_map(char **map);
-void print_map_pur(char **map);
-
+void	print_textures(t_fortex *fortex);
+void	print_map(char **map);
+void	print_map_pur(char **map);
 
 #endif

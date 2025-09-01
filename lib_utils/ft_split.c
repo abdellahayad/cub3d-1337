@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:04 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 10:01:48 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/31 16:17:23 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,18 +34,18 @@ static int	count_words(const char *s, char c)
 	}
 	return (count);
 }
+
 static void	trim_bounds(const char *str, char delimiter, int *start, int *end)
 {
 	*start = 0;
 	while (str[*start] && (str[*start] == ' ' || str[*start] == '\t'
-		|| str[*start] == '\n' || str[*start] == '\r'))
+			|| str[*start] == '\n' || str[*start] == '\r'))
 		(*start)++;
 	*end = *start;
 	while (str[*end] && str[*end] != delimiter)
 		(*end)++;
-
 	while (*end > *start && (str[*end - 1] == ' ' || str[*end - 1] == '\t'
-		|| str[*end - 1] == '\n' || str[*end - 1] == '\r'))
+			|| str[*end - 1] == '\n' || str[*end - 1] == '\r'))
 		(*end)--;
 }
 
@@ -71,7 +71,6 @@ static char	*wordcopy(const char *str, char delimiter)
 	word[i] = '\0';
 	return (word);
 }
-
 
 static char	**freearr(char **arr, int i)
 {

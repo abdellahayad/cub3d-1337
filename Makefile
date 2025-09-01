@@ -37,21 +37,61 @@ HEADER = cub3d.h get_next_line/get_next_line.h
 
 OBJ = $(SRC:.c=.o)
 
-all : $(NAME)
+all : banner $(NAME)
 
 $(NAME) : $(OBJ)
-	$(COMP) $(FLAGS) -DBONUS=$(BONUS) $(OBJ) $(LIBS) -o $(NAME)
+	@$(COMP) $(FLAGS) -DBONUS=$(BONUS) $(OBJ) $(LIBS) -o $(NAME)
 
 %.o : %.c $(HEADER)
-	$(COMP) $(FLAGS) -DBONUS=$(BONUS) -c $< -o $@
+	@$(COMP) $(FLAGS) -DBONUS=$(BONUS) -c $< -o $@
 
 bonus:
-	make all BONUS=1 NAME=cub3D_BONUS
+	@make banner_bonus all BONUS=1 NAME=cub3D_BONUS
+
+banner_bonus :
+	@echo "-------------------------------------------";
+	@echo "|       welcom to BONUS part !!           |";
+	@echo "-------------------------------------------";
+
+banner:
+	@echo ""
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢦⢟⣯⣶⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠞⣛⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡽⡿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⠘⠂⠀⠀⠀⠀⠀⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⡠⠶⠤⠔⣻⠻⣿⣿⣿⣿⣦⣤⣤⣤⠀⠀⠀⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⢄⠀⠀⠀⠀⠜⣚⠻⠿⠟⠛⠛⠉⣹⣽⣷⡄⠀⠀⠀⠀"
+	@echo "	⢀⠴⠤⡀⠀⡐⢰⡀⠀⠠⢀⢢⠁⠄⠀⠄⠀⣠⣾⣷⡀⣿⣇⠀⠀⠀⠀"
+	@echo "	⣴⣿⣷⢿⣿⣶⢦⣺⣿⡇⠀⠀⠀⡸⣊⠙⠆⣠⣿⣿⣿⠷⣼⣿⠀⠀⠀⠀"
+	@echo "	⠉⠉⠙⠛⣿⣗⣿⣻⣷⣶⣾⠚⠂⢚⢀⢀⣿⣿⣿⣿⣷⡺⣽⡇⠀⠀⠀"
+	@echo "	⠀⠀⠀⠐⢿⣽⡟⢻⠿⣿⣿⣿⣶⣉⠈⣞⢽⣿⣿⡿⣿⢁⣸⣷⠀⠀⠀"
+	@echo "	⠀⠀⠀⠱⣵⣿⣔⣷⣿⣿⣿⣿⣿⣿⣯⣾⣿⣿⣿⣧⣿⠛⣿⣿⡧⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠉⠉⠉⢹⣿⡿⠀⢼⣿⣿⣿⣿⣿⣿⣿⣿⢒⣿⣿⠁⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⢸⡗⣻⡏⠀⢸⣿⣿⣿⣿⣿⢿⣿⣟⣿⣿⠁⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⣿⢓⠗⡇⠀⢸⣿⣿⣿⣿⣿⣯⣿⣿⣻⣷⠀⠀⠀⠀"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⣿⣼⢴⣽⡖⠻⠛⣿⠿⠿⠿⡿⣿⠀⠈⠻⢗⡄⣀⡤"
+	@echo "	⠀⠀⠀⠀⠀⠀⠀⠉⠜⢀⡵⠀⡀⣲⣋⡀⣀⣈⣧⣻⡀⠀⠀⠀⠉⠛⠇"
+	@echo "											  ";
+	@echo "   ██████ ██    ██ ██████  ██████  ██████  ";
+	@echo "  ██      ██    ██ ██   ██      ██ ██   ██ ";
+	@echo "  ██      ██    ██ ██████   █████  ██   ██ ";
+	@echo "  ██      ██    ██ ██   ██      ██ ██   ██ ";
+	@echo "   ██████  ██████  ██████  ██████  ██████  ";
+	@echo "                                           ";
+	@echo "-------------------------------------------";
+	@echo "|   create by : aayad and mohidbel         |";
+	@echo "-------------------------------------------";
+
+
+
+	
+	
 
 clean:
 	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME)
+	rm -f ./cub3D_BONUS
 
 re: fclean all

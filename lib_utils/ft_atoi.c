@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:58 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/23 10:01:53 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/31 16:15:53 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int	ft_atoi(const char *str)
 	int		sing;
 	long	result;
 	long	var;
-
 
 	i = 0;
 	sing = 1;

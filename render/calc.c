@@ -1,12 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   calc.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/01 15:28:36 by mohidbel          #+#    #+#             */
+/*   Updated: 2025/09/01 15:30:23 by mohidbel         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../cub3d.h"
 
-int has_wall_at(t_game *game, double x, double y)
+int	has_wall_at(t_game *game, double x, double y)
 {
-	if (x < 0 || y < 0 || x >= game->formap.WID * TILE_SIZE || y >= game->formap.HEI * TILE_SIZE)
-		return (1);
 	int	map_x;
 	int	map_y;
 
+	if (x < 0 || y < 0 || x >= game->formap.WID * TILE_SIZE
+		|| y >= game->formap.HEI * TILE_SIZE)
+		return (1);
 	map_x = (int)(x / TILE_SIZE);
 	map_y = (int)(y / TILE_SIZE);
 	return (game->formap.map2[map_y][map_x] == '1');

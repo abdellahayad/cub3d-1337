@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:14 by aayad             #+#    #+#             */
-/*   Updated: 2025/07/19 13:06:09 by aayad            ###   ########.fr       */
+/*   Updated: 2025/08/31 16:17:57 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void	ft_putstr_fd(char *s, int fd)
 		i++;
 	}
 }
+
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
@@ -54,6 +55,7 @@ char	*ft_strcpy(char *dst, const char *src)
 	dst[i] = '\0';
 	return (dst);
 }
+
 char	*ft_strdup(const char *s1)
 {
 	int		i;
