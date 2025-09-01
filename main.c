@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 11:48:55 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/01 10:37:20 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,9 +114,9 @@ int	keypress(int keycode, t_game *game)
 		clean_exit(game);
 		exit (0);
 	}
-	else if (keycode == 126 || keycode == 13)
+	else if (keycode == 13)
 		game->player.move_dir = 1;
-	else if (keycode == 125 || keycode == 1)
+	else if (keycode == 1)
 		game->player.move_dir = -1;
 	else if (keycode == 123)
 		game->player.turn = -1;
@@ -140,34 +140,34 @@ int key_release(int keycode, t_game *game)
 	return (0);
 }
 
-
-void draw_rect(t_game *game, int x, int y, int size, int color)
-{
-    for (int i = 0; i < size; i++)
-        for (int j = 0; j < size; j++)
-            my_mlx_pixel_put(game, x + j, y + i, color);
-}
-
 int mouse_move(int x, int y, t_game *game)
 {
-    static int last_x = WIN_X / 2;
+    static int last_x = -1;
     int dx;
 
-    // if (last_x == -1)
-    //     last_x = x;
-
+	(void)y;
+    if (x < 0 || x >= WIN_X)
+    {
+        last_x = -1;
+        return 0;
+    }
+    if (last_x == -1)
+    {
+        last_x = x; 
+        return 0;
+    }
     dx = x - last_x;
     last_x = x;
-
     game->player.rotate += sensitivity * dx;
 
     if (game->player.rotate > 2 * M_PI)
-        game->player.rotate = fmod(game->player.rotate, 2 * M_PI);
+        game->player.rotate -= 2 * M_PI;
     else if (game->player.rotate < 0)
         game->player.rotate += 2 * M_PI;
-	
-    return (0);
+
+    return 0;
 }
+
 
 void f(){system("leaks -q cub3D");}
 
@@ -197,8 +197,8 @@ int main(int ac, char **av)
 	init_frame(&game.teximg, &game);	
 	mlx_hook(game.win, 2, 1L<<0, keypress, &game);
 	mlx_hook(game.win, 3, 1L<<1, key_release, &game);
-	mlx_hook(game.win, 6, 1L<<6, mouse_move, &game);
-	// mlx_mouse_hook(game.win, , &game);
+	if (BONUS)
+		mlx_hook(game.win, 6, 1L<<6, mouse_move, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_put_image_to_window(game.mlx, game.win, game.teximg.img, 0, 0);
 	mlx_loop(game.mlx);

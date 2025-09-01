@@ -3,15 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 11:20:12 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/01 10:03:26 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
+
+# ifndef BONUS
+# define BONUS 1
+# endif
 
 # include <fcntl.h>
 # include <string.h>
@@ -52,7 +56,7 @@
 # define WIN_Y 1200
 # define move_speed 6.0
 # define rotate_speed 2 * (M_PI / 180)
-#define TEX_COUNT 5
+# define TEX_COUNT 5
 
 
 
@@ -63,10 +67,11 @@
 #define COLLISION_BUFFER 5
 
 // for mini map
+#define MINI_MAP_SCALE 5
 
 
 // for mouss 
-#define sensitivity 0.1 * (M_PI / 180)
+#define sensitivity 0.003
 
 typedef struct s_formap
 {

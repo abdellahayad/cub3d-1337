@@ -1,5 +1,7 @@
 NAME = cub3D
 COMP = cc
+
+BONUS = 0
 # FLAGS =  -fsanitize=address -g
 LIBS = -lmlx -framework OpenGL -framework AppKit
 
@@ -38,10 +40,13 @@ OBJ = $(SRC:.c=.o)
 all : $(NAME)
 
 $(NAME) : $(OBJ)
-	$(COMP) $(FLAGS) $(OBJ) $(LIBS) -o $(NAME)
+	$(COMP) $(FLAGS) -DBONUS=$(BONUS) $(OBJ) $(LIBS) -o $(NAME)
 
 %.o : %.c $(HEADER)
-	$(COMP) $(FLAGS) -c $< -o $@
+	$(COMP) $(FLAGS) -DBONUS=$(BONUS) -c $< -o $@
+
+bonus:
+	make all BONUS=1 NAME=cub3D_BONUS
 
 clean:
 	rm -f $(OBJ)
