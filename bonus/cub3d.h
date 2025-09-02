@@ -6,16 +6,13 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 15:16:15 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/02 11:26:44 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# ifndef BONUS
-#  define BONUS 1
-# endif
 
 # include <fcntl.h>
 # include <string.h>
@@ -55,7 +52,7 @@
 # define WIN_X 2000
 # define WIN_Y 1200
 # define move_speed 6.0
-# define rotate_speed 2 * (M_PI / 180)
+# define rotate_speed 0.02
 # define TEX_COUNT 5
 
 
@@ -138,7 +135,7 @@ typedef struct s_ray
 	int		is_up;
 	int		is_right;
 	int		is_left;
-	double	distance;
+	double	dist;
 	double	hit_x;
 	double	hit_y;
 	double	wall_height;

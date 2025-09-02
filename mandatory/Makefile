@@ -1,7 +1,6 @@
 NAME = cub3D
 COMP = cc
 
-BONUS = 0
 # FLAGS =  -fsanitize=address -g
 LIBS = -lmlx -framework OpenGL -framework AppKit
 
@@ -40,18 +39,10 @@ OBJ = $(SRC:.c=.o)
 all : banner $(NAME)
 
 $(NAME) : $(OBJ)
-	@$(COMP) $(FLAGS) -DBONUS=$(BONUS) $(OBJ) $(LIBS) -o $(NAME)
+	@$(COMP) $(FLAGS) $(OBJ) $(LIBS) -o $(NAME)
 
-%.o : %.c $(HEADER)
-	@$(COMP) $(FLAGS) -DBONUS=$(BONUS) -c $< -o $@
-
-bonus:
-	@make banner_bonus all BONUS=1 NAME=cub3D_BONUS
-
-banner_bonus :
-	@echo "-------------------------------------------";
-	@echo "|       welcom to BONUS part !!           |";
-	@echo "-------------------------------------------";
+%.o: %.c $(HEADER)
+	@$(COMP) $(FLAGS) -c $< -o $@
 
 banner:
 	@echo ""
@@ -82,16 +73,10 @@ banner:
 	@echo "|   create by : aayad and mohidbel         |";
 	@echo "-------------------------------------------";
 
-
-
-	
-	
-
 clean:
 	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME)
-	rm -f ./cub3D_BONUS
 
 re: fclean all

@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 15:27:04 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/02 11:28:20 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,10 +142,10 @@ int	key_release(int keycode, t_game *game)
 
 int	mouse_move(int x, int y, t_game *game)
 {
-	static int	last_x;
+	static int	last_x = -1;
 	int			dx;
 
-	last_x = -1;
+	
 	(void)y;
 	if (x < 0 || x >= WIN_X)
 	{
@@ -191,8 +191,7 @@ int	main(int ac, char **av)
 	init_frame(&game.teximg, &game);
 	mlx_hook(game.win, 2, 1L<<0, keypress, &game);
 	mlx_hook(game.win, 3, 1L<<1, key_release, &game);
-	if (BONUS)
-		mlx_hook(game.win, 6, 1L<<6, mouse_move, &game);
+	mlx_hook(game.win, 6, 1L<<6, mouse_move, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_put_image_to_window(game.mlx, game.win, game.screen.img, 0, 0);
 	mlx_loop(game.mlx);
