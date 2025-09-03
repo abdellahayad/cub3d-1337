@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/02 11:26:44 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/03 09:37:22 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,14 @@
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"
 
-# define ussage_error "Error: Usage: ./cube <map_file>\n"
-# define cub3d_error "cub3d : error"
-# define error_malloc "Error : Failed to allocated"
-# define  error_init "Error: Failed to initialize game."
-# define empty_line "Error :Empty line inside map"
-# define invalid_map "Error: Invalid line in map file"
-# define error_border "Error : Missing border"
-# define invalid_char "Error : Map contains invalid characters"
+# define USSAGE_ERROR "Error: Usage: ./cube <map_file>\n"
+# define CUB3D_ERROR "cub3d : error"
+# define ERROR_MALLOC "Error : Failed to allocated"
+# define ERROR_INIT "Error: Failed to initialize game."
+# define EMPTY_LINE "Error :Empty line inside map"
+# define INVALID_LINE "Error: Invalid line in map file"
+# define ERROR_BORDER "Error : Missing border"
+# define INVALID_CHAR "Error : Map contains invalid characters"
 # define ERR_NOT_CUB "Error: File must have a .cub extension"
 # define ERR_OPEN_FAIL "Error opening file"
 # define ERR_IS_DIR "Error: File is a directory"
@@ -74,8 +74,8 @@ typedef struct s_formap
 {
 	char		dir; // N , S , W , E
 	int			fd;
-	int			HEI;
-	int			WID;
+	int			hei;
+	int			wid;
 	int			x;
 	int			y;
 	int			end_of_map;
@@ -112,10 +112,21 @@ typedef struct s_fortex
 	int				*C;
 	int				*width;
 	int				*height;
-	unsigned long	C_HEX;
-	unsigned long	F_HEX;
+	unsigned long	c_hex;
+	unsigned long	f_hex;
 	int				**texture;
 }				t_fortex;
+
+typedef struct s_texinfo
+{
+	int		id;
+	int		width;
+	int		height;
+	int		*texture;
+	double	tex_x;
+	double	tex_y;
+	double	step;
+}	t_texinfo;
 
 typedef struct s_player
 {
@@ -152,6 +163,7 @@ typedef struct s_game
 	t_teximg	teximg;
 	t_teximg	screen;
 	t_player	player;
+	t_texinfo	texinfo;
 }	t_game;
 
 typedef enum e_parse_status
@@ -217,6 +229,8 @@ void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
 void	clean_exit(t_game *game);
 void	draw_wall_slice(t_game *game, int x, t_ray *ray);
+void	safe_destroy_image(void *mlx, void **img);
+
 ///=======debg========
 void	print_textures(t_fortex *fortex);
 void	print_map(char **map);

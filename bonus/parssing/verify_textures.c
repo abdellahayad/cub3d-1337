@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:32:51 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 15:37:55 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/03 09:21:20 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	check_texture_format(t_game *game)
 		return (ft_putendl_fd(ERR_MISSING_COLOR, 2), PARSE_FAILURE);
 	if (check_texture_path(&game->fortex) == PARSE_FAILURE)
 		return (PARSE_FAILURE);
-	game->fortex.C_HEX = convert_rgb_to_hex(game->fortex.C);
-	game->fortex.F_HEX = convert_rgb_to_hex(game->fortex.F);
+	game->fortex.c_hex = convert_rgb_to_hex(game->fortex.C);
+	game->fortex.f_hex = convert_rgb_to_hex(game->fortex.F);
 	return (PARSE_SUCCESS);
 }

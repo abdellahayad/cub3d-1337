@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 15:57:32 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/03 09:36:32 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ static int	extract_map_info(t_game *game, char **map, int r, int c)
 		return (PARSE_SUCCESS);
 	}
 	else
-		return (ft_putendl_fd(invalid_map, 2), PARSE_FAILURE);
+		return (ft_putendl_fd(INVALID_LINE, 2), PARSE_FAILURE);
 	return (PARSE_BREAK);
 }
 
@@ -130,7 +130,7 @@ int	read_map_info(t_game *game, char **map)
 				return (PARSE_FAILURE);
 			if (status == PARSE_SUCCESS
 				&& check_eof_map(&game->formap) == PARSE_FAILURE)
-				return (ft_putendl_fd(invalid_map, 2), PARSE_FAILURE);
+				return (ft_putendl_fd(INVALID_LINE, 2), PARSE_FAILURE);
 			if (status == PARSE_SUCCESS)
 				return (PARSE_SUCCESS);
 			c++;
