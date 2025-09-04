@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:33:35 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 14:37:57 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/03 09:21:54 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	check_top_and_bottom_rows(t_formap *formap)
 	char	*bottom;
 
 	top = formap->map[0];
-	bottom = formap->map[formap->HEI - 1];
+	bottom = formap->map[formap->hei - 1];
 	j = 0;
 	while (top[j] != '\n' && top[j])
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/02 11:28:03 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/04 09:39:42 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,16 @@ void	init_player(t_game *game)
 		game->player.rotate = 0 * (M_PI / 180);
 }
 
+static void	load_texture(t_game *game, char *path, int index)
+{
+	game->fortex.texture[index] = load_xpm_image(game, path);
+	game->fortex.height[index] = game->teximg.height;
+	game->fortex.width[index] = game->teximg.width;
+}
+
 int	init_game(t_game *game)
 {
-	int		i;
+	int	i;
 
 	game->mlx = mlx_init();
 	if (!game->mlx)
@@ -80,21 +87,14 @@ int	init_game(t_game *game)
 	i = 0;
 	while (i < TEX_COUNT)
 		game->fortex.texture[i++] = NULL;
-	game->fortex.texture[0] = load_xpm_image(game, game->fortex.NO);
-	game->fortex.height[0] = game->teximg.height;
-	game->fortex.width[0] = game->teximg.width;
-	game->fortex.texture[1] = load_xpm_image(game, game->fortex.SO);
-	game->fortex.height[1] = game->teximg.height;
-	game->fortex.width[1] = game->teximg.width;
-	game->fortex.texture[2] = load_xpm_image(game, game->fortex.WE);
-	game->fortex.height[2] = game->teximg.height;
-	game->fortex.width[2] = game->teximg.width;
-	game->fortex.texture[3] = load_xpm_image(game, game->fortex.EA);
-	game->fortex.height[3] = game->teximg.height;
-	game->fortex.width[3] = game->teximg.width;
+	load_texture(game, game->fortex.NO, 0);
+	load_texture(game, game->fortex.SO, 1);
+	load_texture(game, game->fortex.WE, 2);
+	load_texture(game, game->fortex.EA, 3);
 	init_player(game);
 	return (PARSE_SUCCESS);
 }
+
 
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color)
 {
@@ -182,7 +182,7 @@ int	main(int ac, char **av)
 	t_game	game;
 
 	if (ac != 2)
-		return (ft_putstr_fd(ussage_error, 2), 1);
+		return (ft_putstr_fd(USSAGE_ERROR, 2), 1);
 	init_info(&game);
 	if (parss(&game, av))
 		return (1);

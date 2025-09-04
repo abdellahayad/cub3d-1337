@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   moves.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:17 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/02 10:15:15 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/03 09:24:36 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ int	can_move(t_game *game, double newX, double newY)
 	mapy1 = (int)((newY - COLLISION_BUFFER) / TILE_SIZE);
 	mapx2 = (int)((newX + COLLISION_BUFFER) / TILE_SIZE);
 	mapy2 = (int)((newY + COLLISION_BUFFER) / TILE_SIZE);
-	if (mapx1 < 0 || mapy1 < 0 || mapx2 >= game->formap.WID
-		|| mapy2 >= game->formap.HEI)
+	if (mapx1 < 0 || mapy1 < 0 || mapx2 >= game->formap.wid
+		|| mapy2 >= game->formap.hei)
 		return (0);
 	if (game->formap.map2[mapy1][mapx1] == '1' ||
 		game->formap.map2[mapy1][mapx2] == '1' ||

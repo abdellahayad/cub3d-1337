@@ -6,54 +6,36 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 16:27:14 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/03 13:23:25 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-void	init_fortex(t_fortex *fortex)
+static void	*ft_memset(void *b, int c, size_t len)
 {
-	fortex->NO = NULL;
-	fortex->SO = NULL;
-	fortex->WE = NULL;
-	fortex->EA = NULL;
-	fortex->F = 0;
-	fortex->C = 0;
-}
+	unsigned char	*tmp;
+	size_t			i;
 
-void	init_img(t_teximg *teximg)
-{
-	teximg->img = NULL;
-	teximg->addr = NULL;
-	teximg->bpp = 0;
-	teximg->line_len = 0;
-	teximg->width = 0;
-	teximg->height = 0;
-	teximg->endian = 0;
-}
-
-void	init_info_map(t_formap *formap)
-{
-	formap->map = NULL;
-	formap->map2 = NULL;
-	formap->file = NULL;
-	formap->path = NULL;
-	formap->fd = 0;
-	formap->count = 0;
-	formap->HEI = 0;
-	formap->WID = 0;
-	formap->end_of_map = 0;
-	formap->dir = 0;
-	formap->x = 0;
-	formap->y = 0;
+	tmp = b;
+	i = 0;
+	while (i < len)
+	{
+		tmp[i] = (unsigned char)c;
+		i++;
+	}
+	return (b);
 }
 
 void	init_info(t_game *game)
 {
-	init_info_map(&game->formap);
-	init_fortex(&game->fortex);
-	init_img(&game->teximg);
+	ft_memset(game, 0, sizeof(t_game));
+	ft_memset(&game->formap, 0, sizeof(t_formap));
+	ft_memset(&game->player, 0, sizeof(t_player));
+	ft_memset(&game->fortex, 0, sizeof(t_fortex));
+	ft_memset(&game->teximg, 0, sizeof(t_teximg));
+	ft_memset(&game->screen, 0, sizeof(t_teximg));
+	ft_memset(&game->texinfo, 0, sizeof(t_texinfo));
 }
 
 int	init_texture(t_game *game, t_teximg *tex, const char *path)
