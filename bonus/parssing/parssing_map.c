@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:05:50 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 14:54:52 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/03 09:37:22 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static int	find_player_position(t_formap *formap)
 
 	i = 0;
 	count = 0;
-	while (++i < formap->HEI)
+	while (++i < formap->hei)
 	{
 		j = 0;
 		while (formap->map[i][j])
@@ -43,7 +43,7 @@ static int	find_player_position(t_formap *formap)
 
 static int	check_surroundings(t_formap *formap, int i, int j)
 {
-	if (i <= 0 || i >= formap->HEI - 1)
+	if (i <= 0 || i >= formap->hei - 1)
 		return (PARSE_FAILURE);
 	if (!formap->map[i - 1] || !formap->map[i + 1])
 		return (PARSE_FAILURE);
@@ -67,7 +67,7 @@ static int	check_tile_safety(t_formap *formap)
 	int		j;
 
 	i = 1;
-	while (i < (formap->HEI - 1))
+	while (i < (formap->hei - 1))
 	{
 		j = 1;
 		while (formap->map[i][j] != '\0')
@@ -109,7 +109,7 @@ int	check_game_is_valid(t_game *game)
 	if (!game || !game->formap.map)
 		return (ft_putendl_fd(ERR_MISSING_MAP, 2), PARSE_FAILURE);
 	if (is_forbiden_char(&game->formap) == PARSE_FAILURE)
-		return (ft_putendl_fd(invalid_char, 2), PARSE_FAILURE);
+		return (ft_putendl_fd(INVALID_CHAR, 2), PARSE_FAILURE);
 	if (check_tile_safety(&game->formap) == PARSE_FAILURE)
 		return (ft_putendl_fd(ERR_TILE_SAFETY, 2), PARSE_FAILURE);
 	if (check_border_map(&game->formap) == PARSE_FAILURE)

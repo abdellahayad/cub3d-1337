@@ -1,7 +1,7 @@
 NAME = cub3D
 COMP = cc
 
-FLAGS =  -fsanitize=address -g
+# FLAGS =  -fsanitize=address -g
 LIBS = -lmlx -framework OpenGL -framework AppKit
 
 SRC = main.c\
@@ -25,6 +25,7 @@ SRC = main.c\
 	parssing/check_border_map.c\
 	parssing/verify_textures.c\
 	parssing/format_map.c\
+	parssing/free_utils.c\
 	render/raycast.c\
 	render/moves.c\
 	render/calc.c\

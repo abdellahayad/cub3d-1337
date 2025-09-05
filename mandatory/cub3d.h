@@ -6,16 +6,12 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 08:16:41 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 09:08:20 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
-
-# ifndef BONUS
-#  define BONUS 0
-# endif
 
 # include <fcntl.h>
 # include <string.h>
@@ -24,14 +20,14 @@
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"
 
-# define ussage_error "Error: Usage: ./cube <map_file>\n"
-# define cub3d_error "cub3d : error"
-# define error_malloc "Error : Failed to allocated"
-# define  error_init "Error: Failed to initialize game."
-# define empty_line "Error :Empty line inside map"
-# define invalid_map "Error: Invalid line in map file"
-# define error_border "Error : Missing border"
-# define invalid_char "Error : Map contains invalid characters"
+# define USSAGE_ERROR "Error: Usage: ./cube <map_file>\n"
+# define CUB3D_ERROR "cub3d : error"
+# define ERROR_MALLOC "Error : Failed to allocated"
+# define ERROR_INIT "Error: Failed to initialize game."
+# define EMPTY_LINE "Error :Empty line inside map"
+# define INVALID_LINE "Error: Invalid line in map file"
+# define ERROR_BORDER "Error : Missing border"
+# define INVALID_CHAR "Error : Map contains invalid characters"
 # define ERR_NOT_CUB "Error: File must have a .cub extension"
 # define ERR_OPEN_FAIL "Error opening file"
 # define ERR_IS_DIR "Error: File is a directory"
@@ -50,32 +46,27 @@
 # define ERR_MISSING_TEX "Error: missing texture path (NO, SO, WE, or EA)"
 # define ERR_MISSING_COLOR "Error: missing ceiling or floor color"
 
-
-
 # define WIN_X 2500
 # define WIN_Y 1400
-# define move_speed 6.0
-# define rotate_speed 0.02
+# define MOVE_SPEED 10
+# define ROTATE_SPEED 0.02
 # define TEX_COUNT 5
 
-
-#define FOV_ANGLE 60 * (M_PI / 180)
-#define RAY_STEP (FOV_ANGLE / WIN_X)
-#define MAX_DEPTH 4
+# define FOV_ANGLE 60 * (M_PI / 180)
 # define TILE_SIZE 64
-#define COLLISION_BUFFER 5
+# define COLLISION_BUFFER 5
 
 typedef struct s_formap
 {
 	char		dir; // N , S , W , E
 	int			fd;
-	int			HEI;
-	int			WID;
+	int			hei;
+	int			wid;
 	int			x;
 	int			y;
 	int			end_of_map;
 	int			count;
-	char 		*path;
+	char		*path;
 	char		**map2;
 	char		**file;
 	char		**map;
@@ -102,10 +93,21 @@ typedef struct s_fortex
 	int				*C;
 	int				*width;
 	int				*height;
-	unsigned long	C_HEX;
-	unsigned long	F_HEX;
+	unsigned long	c_hex;
+	unsigned long	f_hex;
 	int				**texture;
 }				t_fortex;
+
+typedef struct s_texinfo
+{
+	int		id;
+	int		width;
+	int		height;
+	int		*texture;
+	double	tex_x;
+	double	tex_y;
+	double	step;
+}	t_texinfo;
 
 typedef struct s_player
 {
@@ -142,6 +144,7 @@ typedef struct s_game
 	t_fortex	fortex;
 	t_teximg	screen;
 	t_teximg	teximg;
+	t_texinfo	texinfo;
 }	t_game;
 
 typedef enum e_parse_status
@@ -162,9 +165,6 @@ void	ft_putendl_fd(char *s, int fd);
 void	destroy_tab(void **tab);
 int		destroy_data(t_game *game);
 int		info_parss(char *file, t_game *game);
-void	init_info_map(t_formap *formap);
-void	init_fortex(t_fortex *fortex);
-void	init_img(t_teximg *teximg);
 void	init_info(t_game *game);
 char	*ft_strcpy(char *dst, const char *src);
 int		read_map_info(t_game *game, char **map);
@@ -202,11 +202,14 @@ double	dist_between_two(double ax, double ay, double px, double py);
 int		has_wall_at(t_game *game, double x, double y);
 double	normalize_angle(double angle);
 void	update_player_pos(t_game *game);
-int		can_move(t_game *game, double newX, double newY);
 void	my_put_pixel(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
 void	clean_exit(t_game *game);
 void	draw_wall_slice(t_game *game, int x, t_ray *ray);
+void	safe_destroy_image(void *mlx, void **img);
+void	*ft_memset(void *b, int c, size_t len);
+int		keypress(int keycode, t_game *game);
+int		key_release(int keycode, t_game *game);
 ///=======debg========
 void	print_textures(t_fortex *fortex);
 void	print_map(char **map);

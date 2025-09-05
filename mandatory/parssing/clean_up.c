@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_up.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 12:15:12 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/03 09:40:02 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,26 +69,13 @@ int	destroy_data(t_game *game)
 	return (PARSE_FAILURE);
 }
 
-
-void safe_destroy_image(void *mlx, void **img)
+void	clean_exit(t_game *game)
 {
-    if (img && *img) {
-        mlx_destroy_image(mlx, *img);
-        *img = NULL;
-    }
-}
-
-void clean_exit(t_game *game)
-{
-    if (!game)
-        exit(EXIT_FAILURE);
-
+	if (!game)
+		exit(EXIT_FAILURE);
 	safe_destroy_image(game->mlx, &(game->screen.img));
-	// safe_destroy_image(game->mlx, &(game->teximg.img));
-    if (game->win)
-        mlx_destroy_window(game->mlx, game->win);
-
-    destroy_data(game);
-
-    exit(EXIT_FAILURE);
+	if (game->win)
+		mlx_destroy_window(game->mlx, game->win);
+	destroy_data(game);
+	exit(EXIT_FAILURE);
 }

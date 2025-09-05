@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:22 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/02 10:21:02 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 08:50:08 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	init_info_ray(t_ray *ray, double ray_angle)
 {
-	memset(ray, 0, sizeof(t_ray));
+	ft_memset(ray, 0, sizeof(t_ray));
 	ray->is_down = ray_angle > 0 && ray_angle < M_PI;
 	ray->is_up = !ray->is_down;
 	ray->is_right = ray_angle < (0.5 * M_PI) || ray_angle > (1.5 * M_PI);
@@ -26,16 +26,13 @@ t_ray	init_ray(t_game *game, double ray_angle)
 	t_ray	ray;
 	t_ray	horz_ray;
 	t_ray	vert_ray;
-	double	horz_dest;
-	double	vert_dest;
 	double	corrected_dist;
 
 	init_info_ray(&ray, ray_angle);
 	vert_ray = ray;
 	horz_ray = ray;
-	horz_dest = horizontal(game, ray_angle, &horz_ray);
-	vert_dest = vertical(game, ray_angle, &vert_ray);
-	if (horz_dest < vert_dest)
+	if (horizontal(game, ray_angle, &horz_ray)
+		< vertical(game, ray_angle, &vert_ray))
 		ray = horz_ray;
 	else
 		ray = vert_ray;

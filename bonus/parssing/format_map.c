@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 19:52:22 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 11:16:22 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/03 09:41:17 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,6 @@ static void	fill_map_line(char *new_line, char *old_line, int max_width)
 		new_line[j] = '1';
 		j++;
 	}
-	// if (has_newline)
-	// 	new_line[j++] = '\n';
 	new_line[j] = '\0';
 }
 

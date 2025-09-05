@@ -6,70 +6,79 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 09:35:42 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 08:17:21 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 09:06:23 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-void draw_wall_slice(t_game *game, int x, t_ray *ray)
+static int	get_tex_id(t_ray *ray)
 {
-	int tex_id;
-
-	if (ray->hit_vertical) 
-	{
-		if (ray->is_right)
-			tex_id = 3; // WE texture
-		else
-			tex_id = 2; // EA texture
-	} 
-	else 
-	{
-		if (ray->is_down)
-			tex_id = 0; // NO texture
-		else
-			tex_id = 1; // SO texture
-	}
-
-	int *texture = game->fortex.texture[tex_id];
-	int tex_width = game->fortex.width[tex_id];
-	int tex_height = game->fortex.height[tex_id];
-
-	double tex_x;
 	if (ray->hit_vertical)
 	{
-		double hit_pos = fmod(ray->hit_y * (tex_width / TILE_SIZE), tex_width);
-		tex_x = hit_pos;
+		if (ray->is_right)
+			return (3);
+		else
+			return (2);
 	}
-	else 
+	else
 	{
-		double hit_pos = fmod(ray->hit_x * (tex_width / TILE_SIZE), tex_width);
-		tex_x = hit_pos;
+		if (ray->is_down)
+			return (0);
+		else
+			return (1);
 	}
+}
 
-	if (tex_x < 0) tex_x = 0;
-	double step = (double)tex_height / ray->wall_height;
-	double tex_y = (ray->wall_top_pixel - (WIN_Y / 2.0) + (ray->wall_height / 2)) * step;
-	if (tex_y < 0)
-		tex_y = 0;
-	int y = 0;
-	while ( y < WIN_Y)
+static double	get_tex_x(t_ray *ray, int tex_width)
+{
+	double	hit_pos;
+
+	if (ray->hit_vertical)
+		hit_pos = fmod(ray->hit_y * (tex_width / TILE_SIZE), tex_width);
+	else
+		hit_pos = fmod(ray->hit_x * (tex_width / TILE_SIZE), tex_width);
+	if (hit_pos < 0)
+		return (0);
+	return (hit_pos);
+}
+
+static void	draw_pixel_line(t_game *game, t_ray *ray, int x,
+				t_texinfo tex)
+{
+	int	y;
+	int	color;
+
+	y = -1;
+	while (++y < WIN_Y)
 	{
 		if (y < ray->wall_top_pixel)
-		{
-			my_put_pixel(game, x, y, 0x91F3ED); // ceiling
-		}
+			my_put_pixel(game, x, y, 0x91F3ED);
 		else if (y <= ray->wall_bottom_pixel)
 		{
-			int tex_index = (int)(floor(tex_y) * tex_width + tex_x);
-			int color = texture[tex_index];
+			color = tex.texture[(int)(floor(tex.tex_y)
+					* tex.width + tex.tex_x)];
 			my_put_pixel(game, x, y, color);
-			tex_y += step;
+			tex.tex_y += tex.step;
 		}
 		else
-		{
-			my_put_pixel(game, x, y, 0x8A9A5B); // floor
-		}
-		y++;
+			my_put_pixel(game, x, y, 0x8A9A5B);
 	}
+}
+
+void	draw_wall_slice(t_game *game, int x, t_ray *ray)
+{
+	t_texinfo	tex;
+
+	tex.id = get_tex_id(ray);
+	tex.texture = game->fortex.texture[tex.id];
+	tex.width = game->fortex.width[tex.id];
+	tex.height = game->fortex.height[tex.id];
+	tex.tex_x = get_tex_x(ray, tex.width);
+	tex.step = (double)tex.height / ray->wall_height;
+	tex.tex_y = (ray->wall_top_pixel - (WIN_Y / 2.0)
+			+ (ray->wall_height / 2)) * tex.step;
+	if (tex.tex_y < 0)
+		tex.tex_y = 0;
+	draw_pixel_line(game, ray, x, tex);
 }

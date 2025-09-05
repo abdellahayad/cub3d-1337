@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   calc.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:36 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/02 10:20:23 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/03 09:24:36 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ int	has_wall_at(t_game *game, double x, double y)
 	int	map_x;
 	int	map_y;
 
-	if (x < 0 || y < 0 || x >= game->formap.WID * TILE_SIZE
-		|| y >= game->formap.HEI * TILE_SIZE)
+	if (x < 0 || y < 0 || x >= game->formap.wid * TILE_SIZE
+		|| y >= game->formap.hei * TILE_SIZE)
 		return (1);
 	map_x = (int)(x / TILE_SIZE);
 	map_y = (int)(y / TILE_SIZE);
@@ -51,8 +51,8 @@ double	horizontal(t_game *game, double ray_angle, t_ray *ray)
 		ax_step *= -1;
 	if (ray->is_right && ax_step < 0)
 		ax_step *= -1;
-	while (ax >= 0 && ay >= 0 && ax < game->formap.WID * TILE_SIZE
-		&& ay < game->formap.HEI * TILE_SIZE)
+	while (ax >= 0 && ay >= 0 && ax < game->formap.wid * TILE_SIZE
+		&& ay < game->formap.hei * TILE_SIZE)
 	{
 		if (ray->is_up)
 			flag = 1;
@@ -92,7 +92,7 @@ double	vertical(t_game *game, double ray_angle, t_ray *ray)
 		ay_step *= -1;
 	if (ray->is_down && ay_step < 0)
 		ay_step *= -1;
-	while (ax >= 0 && ay >= 0 && ax < game->formap.WID * TILE_SIZE && ay < game->formap.HEI * TILE_SIZE)
+	while (ax >= 0 && ay >= 0 && ax < game->formap.wid * TILE_SIZE && ay < game->formap.hei * TILE_SIZE)
 	{
 		if (ray->is_left)
 			flag = 1;

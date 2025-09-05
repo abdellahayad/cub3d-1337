@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 08:16:17 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 09:09:33 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,16 @@ void	init_player(t_game *game)
 		game->player.rotate = 0 * (M_PI / 180);
 }
 
+static void	load_texture(t_game *game, char *path, int index)
+{
+	game->fortex.texture[index] = load_xpm_image(game, path);
+	game->fortex.height[index] = game->teximg.height;
+	game->fortex.width[index] = game->teximg.width;
+}
+
 int	init_game(t_game *game)
 {
-	int		i;
+	int	i;
 
 	game->mlx = mlx_init();
 	if (!game->mlx)
@@ -80,18 +87,10 @@ int	init_game(t_game *game)
 	i = 0;
 	while (i < TEX_COUNT)
 		game->fortex.texture[i++] = NULL;
-	game->fortex.texture[0] = load_xpm_image(game, game->fortex.NO);
-	game->fortex.height[0] = game->teximg.height;
-	game->fortex.width[0] = game->teximg.width;
-	game->fortex.texture[1] = load_xpm_image(game, game->fortex.SO);
-	game->fortex.height[1] = game->teximg.height;
-	game->fortex.width[1] = game->teximg.width;
-	game->fortex.texture[2] = load_xpm_image(game, game->fortex.WE);
-	game->fortex.height[2] = game->teximg.height;
-	game->fortex.width[2] = game->teximg.width;
-	game->fortex.texture[3] = load_xpm_image(game, game->fortex.EA);
-	game->fortex.height[3] = game->teximg.height;
-	game->fortex.width[3] = game->teximg.width;
+	load_texture(game, game->fortex.NO, 0);
+	load_texture(game, game->fortex.SO, 1);
+	load_texture(game, game->fortex.WE, 2);
+	load_texture(game, game->fortex.EA, 3);
 	init_player(game);
 	return (PARSE_SUCCESS);
 }
@@ -107,58 +106,40 @@ void	my_put_pixel(t_game *game, int x, int y, int color)
 	*(unsigned int *)dst = color;
 }
 
-int	keypress(int keycode, t_game *game)
+int	valid_macro(void)
 {
-	if (keycode == 53)
-	{
-		clean_exit(game);
-		exit (0);
-	}
-	else if (keycode == 13)
-		game->player.move_dir = 1;
-	else if (keycode == 1)
-		game->player.move_dir = -1;
-	else if (keycode == 123)
-		game->player.turn = -1;
-	else if (keycode == 124)
-		game->player.turn = 1;
-	else if (keycode == 2)
-		game->player.move_side = 1;
-	else if (keycode == 0)
-		game->player.move_side = -1;
+	if (WIN_X > 2500 || WIN_Y > 1400 || WIN_X <= 0 || WIN_Y <= 0)
+		return (ft_putendl_fd(2, "invalide size of window"), 1);
+	if (MOVE_SPEED > 100 || MOVE_SPEED < 0)
+		return (ft_putendl_fd(2, "invalide move speed"), 1);
+	if (ROTATE_SPEED > 10 || ROTATE_SPEED < 0)
+		return (ft_putendl_fd(2, "invalide rotate speed"), 1);
+	if (FOV_ANGLE != 60 * (M_PI / 180))
+		return (ft_putendl_fd(2, "invalide fov"), 1);
+	if (TEX_COUNT != 5)
+		return (ft_putendl_fd(2, "invalide tex count"), 1);
+	if (COLLISION_BUFFER != 5)
+		return (ft_putendl_fd(2, "invalide COLLISION_BUFFER"), 1);
+	if (TILE_SIZE > 128 || TILE_SIZE < 32)
+		return (ft_putendl_fd(2, "invalide tile size"), 1);
 	return (0);
-}
-
-int	key_release(int keycode, t_game *game)
-{
-	if (keycode == 126 || keycode == 125 || keycode == 13 || keycode == 1)
-		game->player.move_dir = 0;
-	else if (keycode == 123 || keycode == 124)
-		game->player.turn = 0;
-	else if (keycode == 2 || keycode == 0)
-		game->player.move_side = 0;
-	return (0);
-}
-// creat fonc to width and hieght for win
-void f()
-{
-	system("lsof -c cub3D");
 }
 
 int	main(int ac, char **av)
 {
 	t_game	game;
 
-	// atexit(f);
 	if (ac != 2)
-		return (ft_putstr_fd(ussage_error, 2), 1);
+		return (ft_putstr_fd(USSAGE_ERROR, 2), 1);
+	if (valid_macro())
+		return (2);
 	init_info(&game);
 	if (parss(&game, av))
 		return (1);
 	if (init_game(&game) == PARSE_FAILURE)
 		return (destroy_data(&game), 1);
-	mlx_hook(game.win, 2, 1L<<0, keypress, &game);
-	mlx_hook(game.win, 3, 1L<<1, key_release, &game);
+	mlx_hook(game.win, 2, 0, keypress, &game);
+	mlx_hook(game.win, 3, 1, key_release, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_put_image_to_window(game.mlx, game.win, game.screen.img, 0, 0);
 	mlx_loop(game.mlx);
