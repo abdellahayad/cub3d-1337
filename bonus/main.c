@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/02 11:28:20 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 08:17:21 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	init_game(t_game *game)
 	return (PARSE_SUCCESS);
 }
 
-void	my_mlx_pixel_put(t_game *game, int x, int y, int color)
+void	my_put_pixel(t_game *game, int x, int y, int color)
 {
 	char	*dst;
 
@@ -142,10 +142,9 @@ int	key_release(int keycode, t_game *game)
 
 int	mouse_move(int x, int y, t_game *game)
 {
-	static int	last_x = -1;
+	static int	last_x;	
 	int			dx;
 
-	
 	(void)y;
 	if (x < 0 || x >= WIN_X)
 	{
@@ -177,10 +176,16 @@ void	init_frame(t_teximg *img, t_game *game)
 	img->frame_counter = 0;
 }
 
+void f()
+{
+	system("lsof -c cub3D_bonus");
+}
+
 int	main(int ac, char **av)
 {
 	t_game	game;
 
+	atexit(f);
 	if (ac != 2)
 		return (ft_putstr_fd(ussage_error, 2), 1);
 	init_info(&game);
@@ -189,9 +194,9 @@ int	main(int ac, char **av)
 	if (init_game(&game) == PARSE_FAILURE)
 		return (destroy_data(&game), 1);
 	init_frame(&game.teximg, &game);
-	mlx_hook(game.win, 2, 1L<<0, keypress, &game);
-	mlx_hook(game.win, 3, 1L<<1, key_release, &game);
-	mlx_hook(game.win, 6, 1L<<6, mouse_move, &game);
+	mlx_hook(game.win, 2, 0, keypress, &game);
+	mlx_hook(game.win, 3, 1, key_release, &game);
+	mlx_hook(game.win, 6, 6, mouse_move, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_put_image_to_window(game.mlx, game.win, game.screen.img, 0, 0);
 	mlx_loop(game.mlx);

@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/02 11:26:44 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 08:17:21 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,7 +213,7 @@ int		has_wall_at(t_game *game, double x, double y);
 double	normalize_angle(double angle);
 void	update_player_pos(t_game *game);
 int		can_move(t_game *game, double newX, double newY);
-void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
+void	my_put_pixel(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
 void	clean_exit(t_game *game);
 void	draw_wall_slice(t_game *game, int x, t_ray *ray);

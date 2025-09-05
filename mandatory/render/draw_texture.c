@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 09:35:42 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/01 15:28:33 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 08:17:21 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,18 +57,18 @@ void draw_wall_slice(t_game *game, int x, t_ray *ray)
 	{
 		if (y < ray->wall_top_pixel)
 		{
-			my_mlx_pixel_put(game, x, y, 0x91F3ED); // ceiling
+			my_put_pixel(game, x, y, 0x91F3ED); // ceiling
 		}
 		else if (y <= ray->wall_bottom_pixel)
 		{
 			int tex_index = (int)(floor(tex_y) * tex_width + tex_x);
 			int color = texture[tex_index];
-			my_mlx_pixel_put(game, x, y, color);
+			my_put_pixel(game, x, y, color);
 			tex_y += step;
 		}
 		else
 		{
-			my_mlx_pixel_put(game, x, y, 0x8A9A5B); // floor
+			my_put_pixel(game, x, y, 0x8A9A5B); // floor
 		}
 		y++;
 	}

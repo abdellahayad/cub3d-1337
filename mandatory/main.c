@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/02 11:28:03 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 08:16:17 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	init_game(t_game *game)
 	return (PARSE_SUCCESS);
 }
 
-void	my_mlx_pixel_put(t_game *game, int x, int y, int color)
+void	my_put_pixel(t_game *game, int x, int y, int color)
 {
 	char	*dst;
 
@@ -139,48 +139,17 @@ int	key_release(int keycode, t_game *game)
 		game->player.move_side = 0;
 	return (0);
 }
-
-int	mouse_move(int x, int y, t_game *game)
+// creat fonc to width and hieght for win
+void f()
 {
-	static int	last_x = -1;
-	int			dx;
-
-	
-	(void)y;
-	if (x < 0 || x >= WIN_X)
-	{
-		last_x = -1;
-		return (0);
-	}
-	if (last_x == -1)
-	{
-		last_x = x;
-		return (0);
-	}
-	dx = x - last_x;
-	last_x = x;
-	game->player.rotate += sensitivity * dx;
-	if (game->player.rotate > 2 * M_PI)
-		game->player.rotate -= 2 * M_PI;
-	else if (game->player.rotate < 0)
-		game->player.rotate += 2 * M_PI;
-	return (0);
-}
-
-void	init_frame(t_teximg *img, t_game *game)
-{
-	img->frames[0] = mlx_xpm_file_to_image(game->mlx,
-			"textures/1.xpm", &img->w[0], &img->h[0]);
-	img->frames[1] = mlx_xpm_file_to_image(game->mlx,
-			"textures/2.xpm", &img->w[1], &img->h[1]);
-	img->current_frame = 0;
-	img->frame_counter = 0;
+	system("lsof -c cub3D");
 }
 
 int	main(int ac, char **av)
 {
 	t_game	game;
 
+	// atexit(f);
 	if (ac != 2)
 		return (ft_putstr_fd(ussage_error, 2), 1);
 	init_info(&game);
@@ -188,7 +157,6 @@ int	main(int ac, char **av)
 		return (1);
 	if (init_game(&game) == PARSE_FAILURE)
 		return (destroy_data(&game), 1);
-	init_frame(&game.teximg, &game);
 	mlx_hook(game.win, 2, 1L<<0, keypress, &game);
 	mlx_hook(game.win, 3, 1L<<1, key_release, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);

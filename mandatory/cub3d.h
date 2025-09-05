@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/02 11:14:24 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/05 08:16:41 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,12 +52,11 @@
 
 
 
-# define WIN_X 2000
-# define WIN_Y 1200
+# define WIN_X 2500
+# define WIN_Y 1400
 # define move_speed 6.0
 # define rotate_speed 0.02
 # define TEX_COUNT 5
-
 
 
 #define FOV_ANGLE 60 * (M_PI / 180)
@@ -65,13 +64,6 @@
 #define MAX_DEPTH 4
 # define TILE_SIZE 64
 #define COLLISION_BUFFER 5
-
-// for mini map
-#define MINI_MAP_SCALE 5
-
-
-// for mouss 
-#define sensitivity 0.003
 
 typedef struct s_formap
 {
@@ -96,13 +88,8 @@ typedef struct s_teximg
 	int		width;
 	int		height;
 	int		endian;
-	int		current_frame;
-	int		frame_counter;
-	int		h[2];
-	int		w[2];
 	char	*addr;
 	void	*img;
-	void    *frames[2];
 }	t_teximg;
 
 typedef struct s_fortex
@@ -150,11 +137,11 @@ typedef struct s_game
 {
 	void		*mlx;
 	void		*win;
-	t_fortex	fortex;
-	t_formap	formap;
-	t_teximg	teximg;
-	t_teximg	screen;
 	t_player	player;
+	t_formap	formap;
+	t_fortex	fortex;
+	t_teximg	screen;
+	t_teximg	teximg;
 }	t_game;
 
 typedef enum e_parse_status
@@ -216,7 +203,7 @@ int		has_wall_at(t_game *game, double x, double y);
 double	normalize_angle(double angle);
 void	update_player_pos(t_game *game);
 int		can_move(t_game *game, double newX, double newY);
-void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
+void	my_put_pixel(t_game *game, int x, int y, int color);
 t_ray	init_ray(t_game *game, double ray_angle);
 void	clean_exit(t_game *game);
 void	draw_wall_slice(t_game *game, int x, t_ray *ray);
