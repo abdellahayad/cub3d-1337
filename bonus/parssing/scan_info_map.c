@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scan_info_map.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:36:32 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/07 10:37:11 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,14 +71,14 @@ static int	extract_texture_path(t_fortex *fortex, char *line)
 	path = texture(line + 2);
 	if (!path)
 		return (PARSE_FAILURE);
-	if (line[0] == 'N' && line[1] == 'O' && !fortex->NO)
-		fortex->NO = path;
-	else if (line[0] == 'S' && line[1] == 'O' && !fortex->SO)
-		fortex->SO = path;
-	else if (line[0] == 'W' && line[1] == 'E' && !fortex->WE)
-		fortex->WE = path;
-	else if (line[0] == 'E' && line[1] == 'A' && !fortex->EA)
-		fortex->EA = path;
+	if (line[0] == 'N' && line[1] == 'O' && !fortex->no)
+		fortex->no = path;
+	else if (line[0] == 'S' && line[1] == 'O' && !fortex->so)
+		fortex->so = path;
+	else if (line[0] == 'W' && line[1] == 'E' && !fortex->we)
+		fortex->we = path;
+	else if (line[0] == 'E' && line[1] == 'A' && !fortex->ea)
+		fortex->ea = path;
 	else
 		return (free(path), PARSE_FAILURE);
 	return (PARSE_SUCCESS);

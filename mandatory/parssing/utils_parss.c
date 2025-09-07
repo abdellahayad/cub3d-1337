@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_parss.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:33 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:24:36 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/07 10:40:54 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,16 +69,16 @@ int	ft_digit(char *str)
 
 int	assign_floor_color(t_fortex *fortex, int *rgb)
 {
-	if (fortex->F)
+	if (fortex->f)
 		return (free(rgb), PARSE_FAILURE);
-	fortex->F = rgb;
+	fortex->f = rgb;
 	return (PARSE_SUCCESS);
 }
 
 int	assign_ceiling_color(t_fortex *fortex, int *rgb)
 {
-	if (fortex->C)
+	if (fortex->c)
 		return (free(rgb), PARSE_FAILURE);
-	fortex->C = rgb;
+	fortex->c = rgb;
 	return (PARSE_SUCCESS);
 }

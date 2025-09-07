@@ -6,40 +6,11 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 09:09:33 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/07 10:53:27 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-int	*load_xpm_image(t_game *game, char *path)
-{
-	t_teximg	teximg;
-	int			*buffer;
-	int			*src;
-	int			i;
-	int			j;
-
-	init_texture(game, &teximg, path);
-	buffer = ft_calloc(1, sizeof(*buffer) * teximg.width * teximg.height);
-	if (!buffer)
-		clean_exit(game);
-	src = (int *)teximg.addr;
-	i = 0;
-	while (i < teximg.height)
-	{
-		j = 0;
-		while (j < teximg.width)
-		{
-			buffer[i * teximg.width + j] = src[i * (teximg.line_len / 4) + j];
-			j++;
-		}
-		i++;
-	}
-	game->teximg = teximg;
-	mlx_destroy_image(game->mlx, teximg.img);
-	return (buffer);
-}
 
 void	init_player(t_game *game)
 {
@@ -62,39 +33,6 @@ void	init_player(t_game *game)
 		game->player.rotate = 0 * (M_PI / 180);
 }
 
-static void	load_texture(t_game *game, char *path, int index)
-{
-	game->fortex.texture[index] = load_xpm_image(game, path);
-	game->fortex.height[index] = game->teximg.height;
-	game->fortex.width[index] = game->teximg.width;
-}
-
-int	init_game(t_game *game)
-{
-	int	i;
-
-	game->mlx = mlx_init();
-	if (!game->mlx)
-		return (PARSE_FAILURE);
-	game->win = mlx_new_window(game->mlx, WIN_X, WIN_Y, "cub3d");
-	if (!game->win)
-		return (PARSE_FAILURE);
-	game->fortex.texture = malloc(TEX_COUNT * sizeof(int *));
-	game->fortex.height = malloc(TEX_COUNT * sizeof(int));
-	game->fortex.width = malloc(TEX_COUNT * sizeof(int));
-	if (!game->fortex.texture || !game->fortex.height || !game->fortex.width)
-		clean_exit(game);
-	i = 0;
-	while (i < TEX_COUNT)
-		game->fortex.texture[i++] = NULL;
-	load_texture(game, game->fortex.NO, 0);
-	load_texture(game, game->fortex.SO, 1);
-	load_texture(game, game->fortex.WE, 2);
-	load_texture(game, game->fortex.EA, 3);
-	init_player(game);
-	return (PARSE_SUCCESS);
-}
-
 void	my_put_pixel(t_game *game, int x, int y, int color)
 {
 	char	*dst;
@@ -109,19 +47,19 @@ void	my_put_pixel(t_game *game, int x, int y, int color)
 int	valid_macro(void)
 {
 	if (WIN_X > 2500 || WIN_Y > 1400 || WIN_X <= 0 || WIN_Y <= 0)
-		return (ft_putendl_fd(2, "invalide size of window"), 1);
+		return (ft_putendl_fd("invalide size of window", 2), 1);
 	if (MOVE_SPEED > 100 || MOVE_SPEED < 0)
-		return (ft_putendl_fd(2, "invalide move speed"), 1);
+		return (ft_putendl_fd("invalide move speed", 2), 1);
 	if (ROTATE_SPEED > 10 || ROTATE_SPEED < 0)
-		return (ft_putendl_fd(2, "invalide rotate speed"), 1);
-	if (FOV_ANGLE != 60 * (M_PI / 180))
-		return (ft_putendl_fd(2, "invalide fov"), 1);
+		return (ft_putendl_fd("invalide rotate speed", 2), 1);
+	if (FOV_ANGLE != 60)
+		return (ft_putendl_fd("invalide fov", 2), 1);
 	if (TEX_COUNT != 5)
-		return (ft_putendl_fd(2, "invalide tex count"), 1);
+		return (ft_putendl_fd("invalide tex count", 2), 1);
 	if (COLLISION_BUFFER != 5)
-		return (ft_putendl_fd(2, "invalide COLLISION_BUFFER"), 1);
+		return (ft_putendl_fd("invalide COLLISION_BUFFER", 2), 1);
 	if (TILE_SIZE > 128 || TILE_SIZE < 32)
-		return (ft_putendl_fd(2, "invalide tile size"), 1);
+		return (ft_putendl_fd("invalide tile size", 2), 1);
 	return (0);
 }
 

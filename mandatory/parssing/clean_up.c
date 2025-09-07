@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_up.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:40:02 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/07 10:40:54 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,24 +29,24 @@ void	destroy_tab(void **tab)
 
 void	free_fortex(t_fortex *fortex)
 {
-	if (fortex->F)
-		free(fortex->F);
-	if (fortex->C)
-		free(fortex->C);
-	if (fortex->NO)
-		free(fortex->NO);
-	if (fortex->SO)
-		free(fortex->SO);
-	if (fortex->WE)
-		free(fortex->WE);
-	if (fortex->EA)
-		free(fortex->EA);
-	fortex->F = NULL;
-	fortex->C = NULL;
-	fortex->NO = NULL;
-	fortex->SO = NULL;
-	fortex->WE = NULL;
-	fortex->EA = NULL;
+	if (fortex->f)
+		free(fortex->f);
+	if (fortex->c)
+		free(fortex->c);
+	if (fortex->no)
+		free(fortex->no);
+	if (fortex->so)
+		free(fortex->so);
+	if (fortex->we)
+		free(fortex->we);
+	if (fortex->ea)
+		free(fortex->ea);
+	fortex->f = NULL;
+	fortex->c = NULL;
+	fortex->no = NULL;
+	fortex->so = NULL;
+	fortex->we = NULL;
+	fortex->ea = NULL;
 }
 
 void	free_map(t_game *game)

@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 09:08:20 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/07 10:54:27 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@
 # define ROTATE_SPEED 0.02
 # define TEX_COUNT 5
 
-# define FOV_ANGLE 60 * (M_PI / 180)
+# define FOV_ANGLE 60
 # define TILE_SIZE 64
 # define COLLISION_BUFFER 5
 
@@ -85,12 +85,12 @@ typedef struct s_teximg
 
 typedef struct s_fortex
 {
-	char			*NO;
-	char			*SO;
-	char			*WE;
-	char			*EA;
-	int				*F;
-	int				*C;
+	char			*no;
+	char			*so;
+	char			*we;
+	char			*ea;
+	int				*f;
+	int				*c;
 	int				*width;
 	int				*height;
 	unsigned long	c_hex;
@@ -127,6 +127,8 @@ typedef struct s_ray
 	int		is_up;
 	int		is_right;
 	int		is_left;
+	double	step_x;
+	double	step_y;
 	double	dist;
 	double	hit_x;
 	double	hit_y;
@@ -198,7 +200,6 @@ int		game_loop(t_game *game);
 void	raycasting(t_game *game);
 double	vertical(t_game *game, double ray_angle, t_ray *ray);
 double	horizontal(t_game *game, double ray_angle, t_ray *ray);
-double	dist_between_two(double ax, double ay, double px, double py);
 int		has_wall_at(t_game *game, double x, double y);
 double	normalize_angle(double angle);
 void	update_player_pos(t_game *game);
@@ -210,9 +211,7 @@ void	safe_destroy_image(void *mlx, void **img);
 void	*ft_memset(void *b, int c, size_t len);
 int		keypress(int keycode, t_game *game);
 int		key_release(int keycode, t_game *game);
-///=======debg========
-void	print_textures(t_fortex *fortex);
-void	print_map(char **map);
-void	print_map_pur(char **map);
+int		init_game(t_game *game);
+void	init_player(t_game *game);
 
 #endif

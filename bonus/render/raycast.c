@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:08 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/03 14:31:02 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/07 10:27:23 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,12 @@ void	raycasting(t_game *game)
 	int		x;
 
 	x = 0;
-	ray_angle = game->player.rotate - (FOV_ANGLE / 2);
+	ray_angle = game->player.rotate - ((FOV_ANGLE * (M_PI / 180)) / 2);
 	while (x < WIN_X)
 	{
 		ray = init_ray(game, ray_angle);
 		draw_wall_slice(game, x, &ray);
-		ray_angle += FOV_ANGLE / WIN_X;
+		ray_angle += (FOV_ANGLE * (M_PI / 180)) / WIN_X;
 		ray_angle = normalize_angle(ray_angle);
 		x++;
 	}

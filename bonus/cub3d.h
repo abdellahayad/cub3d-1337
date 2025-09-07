@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 09:19:15 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/07 10:51:13 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,14 +46,13 @@
 # define ERR_MISSING_TEX "Error: missing texture path (NO, SO, WE, or EA)"
 # define ERR_MISSING_COLOR "Error: missing ceiling or floor color"
 
-# define WIN_X 2000
+# define WIN_X 1600
 # define WIN_Y 1200
 # define MOVE_SPEED 6.0
 # define ROTATE_SPEED 0.02
 # define TEX_COUNT 5
 
-# define FOV_ANGLE 60 * (M_PI / 180)
-# define RAY_STEP FOV_ANGLE / WIN_X
+# define FOV_ANGLE 60
 # define TILE_SIZE 64
 # define COLLISION_BUFFER 5
 
@@ -93,12 +92,12 @@ typedef struct s_teximg
 
 typedef struct s_fortex
 {
-	char			*NO;
-	char			*SO;
-	char			*WE;
-	char			*EA;
-	int				*F;
-	int				*C;
+	char			*no;
+	char			*so;
+	char			*we;
+	char			*ea;
+	int				*f;
+	int				*c;
 	int				*width;
 	int				*height;
 	unsigned long	c_hex;
@@ -135,6 +134,8 @@ typedef struct s_ray
 	int		is_up;
 	int		is_right;
 	int		is_left;
+	double	step_x;
+	double	step_y;
 	double	dist;
 	double	hit_x;
 	double	hit_y;
@@ -173,9 +174,6 @@ void	ft_putendl_fd(char *s, int fd);
 void	destroy_tab(void **tab);
 int		destroy_data(t_game *game);
 int		info_parss(char *file, t_game *game);
-void	init_info_map(t_formap *formap);
-void	init_fortex(t_fortex *fortex);
-void	init_img(t_teximg *teximg);
 void	init_info(t_game *game);
 char	*ft_strcpy(char *dst, const char *src);
 int		read_map_info(t_game *game, char **map);
@@ -209,7 +207,6 @@ int		game_loop(t_game *game);
 void	raycasting(t_game *game);
 double	vertical(t_game *game, double ray_angle, t_ray *ray);
 double	horizontal(t_game *game, double ray_angle, t_ray *ray);
-double	dist_between_two(double ax, double ay, double px, double py);
 int		has_wall_at(t_game *game, double x, double y);
 double	normalize_angle(double angle);
 void	update_player_pos(t_game *game);
@@ -221,10 +218,7 @@ void	safe_destroy_image(void *mlx, void **img);
 void	*ft_memset(void *b, int c, size_t len);
 int		keypress(int keycode, t_game *game);
 int		key_release(int keycode, t_game *game);
-
-///=======debg========
-void	print_textures(t_fortex *fortex);
-void	print_map(char **map);
-void	print_map_pur(char **map);
+void	init_player(t_game *game);
+int		init_game(t_game *game);
 
 #endif

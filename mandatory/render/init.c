@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:22 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/05 08:50:08 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/07 10:24:19 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ t_ray	init_ray(t_game *game, double ray_angle)
 		ray = vert_ray;
 	corrected_dist = ray.dist * cos(ray_angle - game->player.rotate);
 	ray.wall_height = (TILE_SIZE / corrected_dist)
-		* ((WIN_X / 2) / tan(FOV_ANGLE / 2));
+		* ((WIN_X / 2) / tan((FOV_ANGLE * (M_PI / 180)) / 2));
 	ray.wall_top_pixel = (WIN_Y / 2) - (ray.wall_height / 2);
 	ray.wall_bottom_pixel = (WIN_Y / 2) + (ray.wall_height / 2);
 	if (ray.wall_top_pixel < 0)

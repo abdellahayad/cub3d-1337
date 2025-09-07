@@ -30,8 +30,8 @@ SRC = main.c\
 	render/moves.c\
 	render/calc.c\
 	render/init.c\
-	render/draw_texture.c\
-	debag.c
+	render/load_texture.c\
+	render/draw_texture.c
 
 HEADER = cub3d.h get_next_line/get_next_line.h
 

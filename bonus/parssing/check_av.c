@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_av.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 14:36:36 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/07 10:32:12 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,5 @@ int	parss(t_game *game, char **av)
 	if (game->formap.map2)
 		destroy_data(game);
 	game->formap.map2 = tmp;
-	print_map_pur(game->formap.map2);
 	return (0);
 }
