@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/07 10:53:27 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 09:40:30 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,12 @@ int	valid_macro(void)
 	return (0);
 }
 
+int	close_window(t_game *game)
+{
+	clean_exit(game);
+	return (0);
+}
+
 int	main(int ac, char **av)
 {
 	t_game	game;
@@ -78,6 +84,7 @@ int	main(int ac, char **av)
 		return (destroy_data(&game), 1);
 	mlx_hook(game.win, 2, 0, keypress, &game);
 	mlx_hook(game.win, 3, 1, key_release, &game);
+	mlx_hook(game.win, 17, 0, close_window, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_put_image_to_window(game.mlx, game.win, game.screen.img, 0, 0);
 	mlx_loop(game.mlx);

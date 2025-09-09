@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/07 10:51:13 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 09:44:50 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,5 +220,6 @@ int		keypress(int keycode, t_game *game);
 int		key_release(int keycode, t_game *game);
 void	init_player(t_game *game);
 int		init_game(t_game *game);
+void	init_frame(t_teximg *img, t_game *game);
 
 #endif

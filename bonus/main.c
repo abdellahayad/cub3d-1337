@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/07 11:00:07 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 09:44:33 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,16 +49,6 @@ int	mouse_move(int x, int y, t_game *game)
 	return (0);
 }
 
-void	init_frame(t_teximg *img, t_game *game)
-{
-	img->frames[0] = mlx_xpm_file_to_image(game->mlx,
-			"textures/1.xpm", &img->w[0], &img->h[0]);
-	img->frames[1] = mlx_xpm_file_to_image(game->mlx,
-			"textures/2.xpm", &img->w[1], &img->h[1]);
-	img->current_frame = 0;
-	img->frame_counter = 0;
-}
-
 int	valid_macro(void)
 {
 	if (WIN_X > 2500 || WIN_Y > 1400 || WIN_X <= 0 || WIN_Y <= 0)
@@ -80,6 +70,12 @@ int	valid_macro(void)
 	return (0);
 }
 
+int	close_window(t_game *game)
+{
+	clean_exit(game);
+	return (0);
+}
+
 int	main(int ac, char **av)
 {
 	t_game	game;
@@ -97,6 +93,7 @@ int	main(int ac, char **av)
 	mlx_hook(game.win, 2, 0, keypress, &game);
 	mlx_hook(game.win, 3, 1, key_release, &game);
 	mlx_hook(game.win, 6, 6, mouse_move, &game);
+	mlx_hook(game.win, 17, 0, close_window, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_put_image_to_window(game.mlx, game.win, game.screen.img, 0, 0);
 	mlx_loop(game.mlx);

@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:22 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/07 10:50:47 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 09:44:40 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,16 @@ t_ray	init_ray(t_game *game, double ray_angle)
 	if (ray.wall_bottom_pixel > WIN_Y)
 		ray.wall_bottom_pixel = WIN_Y;
 	return (ray);
+}
+
+void	init_frame(t_teximg *img, t_game *game)
+{
+	img->frames[0] = mlx_xpm_file_to_image(game->mlx,
+			"textures/1.xpm", &img->w[0], &img->h[0]);
+	img->frames[1] = mlx_xpm_file_to_image(game->mlx,
+			"textures/2.xpm", &img->w[1], &img->h[1]);
+	img->current_frame = 0;
+	img->frame_counter = 0;
 }
 
 void	init_player(t_game *game)
