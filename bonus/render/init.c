@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:22 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/09 09:44:40 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 10:12:36 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,18 @@ void	init_frame(t_teximg *img, t_game *game)
 {
 	img->frames[0] = mlx_xpm_file_to_image(game->mlx,
 			"textures/1.xpm", &img->w[0], &img->h[0]);
+	if (!img->frames[0])
+	{
+		ft_putendl_fd(INV_XPM, 2);
+		clean_exit(game);
+	}
 	img->frames[1] = mlx_xpm_file_to_image(game->mlx,
 			"textures/2.xpm", &img->w[1], &img->h[1]);
+	if (!img->frames[1])
+	{
+		ft_putendl_fd(INV_XPM, 2);
+		clean_exit(game);
+	}
 	img->current_frame = 0;
 	img->frame_counter = 0;
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:08:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 08:47:10 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 09:56:35 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,15 @@ int	init_texture(t_game *game, t_teximg *tex, const char *path)
 	tex->img = mlx_xpm_file_to_image(game->mlx, (char *)path,
 			&tex->width, &tex->height);
 	if (!tex->img)
+	{
+		ft_putendl_fd(INV_XPM, 2);
 		clean_exit(game);
+	}
 	tex->addr = mlx_get_data_addr(tex->img,
 			&tex->bpp, &tex->line_len, &tex->endian);
 	if (!tex->addr)
 	{
+		ft_putendl_fd(INV_XPM, 2);
 		mlx_destroy_image(game->mlx, tex->img);
 		clean_exit(game);
 	}

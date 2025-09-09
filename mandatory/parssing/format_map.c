@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 19:52:22 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:40:19 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/09 09:47:39 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static void	fill_map_line(char *new_line, char *old_line, int max_width)
 	int	line_len;
 	int	has_newline;
 
-	line_len = strlen(old_line);
+	line_len = ft_strlen(old_line);
 	has_newline = (line_len > 0 && old_line[line_len - 1] == '\n');
 	if (has_newline)
 		line_len--;
@@ -60,7 +60,7 @@ static void	get_dimensions(char **map, int *height, int *max_width)
 	*max_width = 0;
 	while (map[*height])
 	{
-		j = strlen(map[*height]);
+		j = ft_strlen(map[*height]);
 		if (j > *max_width)
 			*max_width = j;
 		(*height)++;

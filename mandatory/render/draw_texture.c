@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw_texture.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 09:35:42 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/05 09:06:23 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:26:33 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static void	draw_pixel_line(t_game *game, t_ray *ray, int x,
 	while (++y < WIN_Y)
 	{
 		if (y < ray->wall_top_pixel)
-			my_put_pixel(game, x, y, 0x91F3ED);
+			my_put_pixel(game, x, y, game->fortex.c_hex);
 		else if (y <= ray->wall_bottom_pixel)
 		{
 			color = tex.texture[(int)(floor(tex.tex_y)
@@ -62,7 +62,7 @@ static void	draw_pixel_line(t_game *game, t_ray *ray, int x,
 			tex.tex_y += tex.step;
 		}
 		else
-			my_put_pixel(game, x, y, 0x8A9A5B);
+			my_put_pixel(game, x, y, game->fortex.f_hex);
 	}
 }
 
