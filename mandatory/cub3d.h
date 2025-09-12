@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/07 10:54:27 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:03:19 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"
 
+# define INV_XPM "invalid xpm file!"
 # define USSAGE_ERROR "Error: Usage: ./cube <map_file>\n"
 # define CUB3D_ERROR "cub3d : error"
 # define ERROR_MALLOC "Error : Failed to allocated"
@@ -46,8 +47,8 @@
 # define ERR_MISSING_TEX "Error: missing texture path (NO, SO, WE, or EA)"
 # define ERR_MISSING_COLOR "Error: missing ceiling or floor color"
 
-# define WIN_X 2500
-# define WIN_Y 1400
+# define WIN_X 1600
+# define WIN_Y 1200
 # define MOVE_SPEED 10
 # define ROTATE_SPEED 0.02
 # define TEX_COUNT 5

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scan_info_map.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/07 10:37:11 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:16:53 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,20 +43,17 @@ static char	*texture(char *line)
 	while (line[start] == ' ' || line[start] == '\t')
 		start++;
 	end = start;
-	while (line[end] && line[end] != ' ' && line[end]
-		!= '\t' && line[end] != '\n')
+	while (line[end] && line[end] != '\n')
 		end++;
+	while (end > start && (line[end - 1] == ' ' || line[end - 1] == '\t'))
+		end--;
 	path = malloc(end - start + 1);
 	if (!path)
 		return (NULL);
 	i = 0;
 	while (start < end)
 		path[i++] = line[start++];
-	path[i++] = '\0';
-	while (line[end] == ' ' || line[end] == '\t')
-		end++;
-	if (line[end] && line[end] != '\n')
-		return (free(path), NULL);
+	path[i] = '\0';
 	return (path);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 09:44:50 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/09 10:00:59 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"
 
+# define INV_XPM "invalid xpm file!"
 # define USSAGE_ERROR "Error: Usage: ./cube <map_file>\n"
 # define CUB3D_ERROR "cub3d : error"
 # define ERROR_MALLOC "Error : Failed to allocated"

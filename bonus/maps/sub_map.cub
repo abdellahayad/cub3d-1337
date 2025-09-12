@@ -3,8 +3,8 @@ EA textures/respawn_anchor_side2.xpm
 SO textures/respawn_anchor_side4.xpm
 WE textures/respawn_anchor_side3.xpm
 
-C 35   ,    19    ,73
-F 15,6,40
+C 145,243,237
+F 138,154,91
 
 11111111111111111111111111111111111111111111111111
 10000000000000000000000000000000000000000010100001
