@@ -3,6 +3,7 @@
         "stddef.h": "c",
         "complex": "c",
         "stdlib.h": "c",
-        "chrono": "c"
+        "chrono": "c",
+        "get_next_line.h": "c"
     }
 }
