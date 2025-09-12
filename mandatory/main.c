@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 09:40:30 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/12 18:27:58 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,12 @@
 void	init_player(t_game *game)
 {
 	game->screen.img = mlx_new_image(game->mlx, WIN_X, WIN_Y);
+	if (!game->screen.img)
+		clean_exit(game);
 	game->screen.addr = mlx_get_data_addr(game->screen.img,
 			&game->screen.bpp, &game->screen.line_len, &game->screen.endian);
+	if (!game->screen.addr)
+		clean_exit(game);
 	game->screen.width = WIN_X;
 	game->screen.height = WIN_Y;
 	game->player.x = (game->formap.x + 0.5) * TILE_SIZE;

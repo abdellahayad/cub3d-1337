@@ -6,7 +6,7 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:56 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 09:44:33 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/10 11:02:40 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,6 @@ int	mouse_move(int x, int y, t_game *game)
 	if (x < 0 || x >= WIN_X)
 	{
 		last_x = -1;
-		return (0);
-	}
-	if (last_x == -1)
-	{
-		last_x = x;
 		return (0);
 	}
 	dx = x - last_x;

@@ -6,11 +6,12 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:08 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/07 10:27:23 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:31:54 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+
 
 double	normalize_angle(double angle)
 {

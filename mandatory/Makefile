@@ -1,7 +1,7 @@
 NAME = cub3D
 COMP = cc
 
-# FLAGS =  -fsanitize=address -g
+FLAGS =  -Wall -Wextra -Werror
 LIBS = -lmlx -framework OpenGL -framework AppKit
 
 SRC = main.c\
