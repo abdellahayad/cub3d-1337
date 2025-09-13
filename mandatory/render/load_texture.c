@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 09:59:38 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 09:59:39 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/13 08:58:29 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,17 @@ static void	load_texture(t_game *game, char *path, int index)
 	game->fortex.width[index] = game->teximg.width;
 }
 
-int	init_game(t_game *game)
+static void	init_textures_null(int **textures, int count)
 {
 	int	i;
 
+	i = 0;
+	while (i < count)
+		textures[i++] = NULL;
+}
+
+int	init_game(t_game *game)
+{
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (PARSE_FAILURE);
@@ -59,13 +66,15 @@ int	init_game(t_game *game)
 	if (!game->win)
 		return (PARSE_FAILURE);
 	game->fortex.texture = malloc(TEX_COUNT * sizeof(int *));
+	if (!game->fortex.texture)
+		return (clean_exit(game), PARSE_FAILURE);
 	game->fortex.height = malloc(TEX_COUNT * sizeof(int));
+	if (!game->fortex.height)
+		return (clean_exit(game), PARSE_FAILURE);
 	game->fortex.width = malloc(TEX_COUNT * sizeof(int));
-	if (!game->fortex.texture || !game->fortex.height || !game->fortex.width)
-		clean_exit(game);
-	i = 0;
-	while (i < TEX_COUNT)
-		game->fortex.texture[i++] = NULL;
+	if (!game->fortex.width)
+		return (clean_exit(game), PARSE_FAILURE);
+	init_textures_null(game->fortex.texture, TEX_COUNT);
 	load_texture(game, game->fortex.no, 0);
 	load_texture(game, game->fortex.so, 1);
 	load_texture(game, game->fortex.we, 2);
