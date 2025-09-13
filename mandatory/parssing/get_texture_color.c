@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:05 by aayad             #+#    #+#             */
-/*   Updated: 2025/08/31 16:12:22 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/13 15:50:32 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ static int	*convert_rgb_strings_to_ints(char **rgb_split, int *rgb)
 	while (i < 3)
 	{
 		if (contains_non_digit(rgb_split[i]) == 0)
+			return (free(rgb), NULL);
+		if (ft_strlen(rgb_split[i]) > 3)
 			return (free(rgb), NULL);
 		value = ft_atoi(rgb_split[i]);
 		if (value < 0 || value > 255)
@@ -100,11 +102,14 @@ int	extract_texture_color(t_fortex *fortex, char *line)
 	if (line[i] != 'F' && line[i] != 'C')
 		return (PARSE_FAILURE);
 	type = line[i];
+	i++;
+	if (line[i] != ' ' && line[i] != '\t')
+		return (PARSE_FAILURE);
 	while (line[i] == ' ' || line[i] == '\t')
 		i++;
-	if (is_validformat(line) == PARSE_FAILURE)
+	if (is_validformat(line + i) == PARSE_FAILURE)
 		return (PARSE_FAILURE);
-	rgb = get_rgb_color(line + i + 1);
+	rgb = get_rgb_color(line + i);
 	if (!rgb)
 		return (PARSE_FAILURE);
 	if (type == 'F')
@@ -112,3 +117,4 @@ int	extract_texture_color(t_fortex *fortex, char *line)
 	else
 		return (assign_ceiling_color(fortex, rgb));
 }
+

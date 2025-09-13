@@ -4,6 +4,7 @@
         "complex": "c",
         "stdlib.h": "c",
         "chrono": "c",
-        "get_next_line.h": "c"
+        "get_next_line.h": "c",
+        "__locale": "c"
     }
 }

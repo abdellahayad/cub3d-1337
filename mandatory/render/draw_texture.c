@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 09:35:42 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 11:26:33 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/13 11:44:12 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,7 @@ void	draw_wall_slice(t_game *game, int x, t_ray *ray)
 	tex.height = game->fortex.height[tex.id];
 	tex.tex_x = get_tex_x(ray, tex.width);
 	tex.step = (double)tex.height / ray->wall_height;
-	tex.tex_y = (ray->wall_top_pixel - (WIN_Y / 2.0)
-			+ (ray->wall_height / 2)) * tex.step;
+	tex.tex_y = (ray->wall_top_pixel - (WIN_Y / 2.0) + (ray->wall_height / 2)) * tex.step;
 	if (tex.tex_y < 0)
 		tex.tex_y = 0;
 	draw_pixel_line(game, ray, x, tex);

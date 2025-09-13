@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 10:00:59 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/13 09:52:00 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@
 
 typedef struct s_formap
 {
-	char		dir; // N , S , W , E
+	char		dir;
 	int			fd;
 	int			hei;
 	int			wid;
