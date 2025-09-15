@@ -6,11 +6,11 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:17 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/05 09:08:29 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:11:10 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static int	can_move(t_game *game, double newX, double newY)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_border_map.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:33:35 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:21:54 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:07:54 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static int	check_side_borders(char **map)
 {

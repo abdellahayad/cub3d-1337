@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   info_parss.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:16 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:35:28 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:10:10 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static void	get_map(t_game *game)
 {

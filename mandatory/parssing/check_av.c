@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_av.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:09:24 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 09:52:42 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:13:24 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static int	check_is_cub(char *file)
 {

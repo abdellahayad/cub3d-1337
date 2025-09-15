@@ -6,11 +6,11 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:22 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/07 10:24:19 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:11:00 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 void	init_info_ray(t_ray *ray, double ray_angle)
 {

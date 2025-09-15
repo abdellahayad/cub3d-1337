@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parssing_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:05:50 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/03 09:37:22 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:10:14 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static int	find_player_position(t_formap *formap)
 {

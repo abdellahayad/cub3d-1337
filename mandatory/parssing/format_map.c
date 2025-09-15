@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   format_map.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 19:52:22 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 09:47:39 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:08:14 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static void	free_map(char **map, int rows)
 {

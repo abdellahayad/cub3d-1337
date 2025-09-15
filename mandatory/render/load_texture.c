@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   load_texture.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 09:59:38 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/13 08:58:29 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:11:06 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static int	*load_xpm_image(t_game *game, char *path)
 {

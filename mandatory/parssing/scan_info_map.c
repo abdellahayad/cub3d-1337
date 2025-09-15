@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   scan_info_map.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 08:46:49 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/09 11:12:05 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/15 11:10:18 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 static int	check_eof_map(t_formap *formap)
 {

@@ -6,11 +6,11 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:28:36 by mohidbel          #+#    #+#             */
-/*   Updated: 2025/09/07 10:17:14 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:10:41 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 int	has_wall_at(t_game *game, double x, double y)
 {

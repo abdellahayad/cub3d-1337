@@ -6,11 +6,11 @@
 /*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:33 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/07 10:40:54 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:10:28 by mohidbel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 size_t	big_map_line(t_formap *formap, int r)
 {
