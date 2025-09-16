@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_texture_color.c                                :+:      :+:    :+:   */
+/*   get_texture_color_bonus.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:05 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/15 11:05:33 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:14:18 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ int	extract_texture_color(t_fortex *fortex, char *line)
 	if (line[i] != 'F' && line[i] != 'C')
 		return (PARSE_FAILURE);
 	type = line[i];
-	i++; 
+	i++;
 	if (line[i] != ' ' && line[i] != '\t')
 		return (PARSE_FAILURE);
 	while (line[i] == ' ' || line[i] == '\t')

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_texture_color.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:05 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/15 11:09:59 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:10:54 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,4 +117,3 @@ int	extract_texture_color(t_fortex *fortex, char *line)
 	else
 		return (assign_ceiling_color(fortex, rgb));
 }
-

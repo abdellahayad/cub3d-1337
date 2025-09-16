@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 09:10:43 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/13 09:52:00 by aayad            ###   ########.fr       */
+/*   Updated: 2025/09/16 14:34:34 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 # define CUB3D_H
 
 # include <fcntl.h>
-# include <string.h>
-# include <stdio.h>
 # include <math.h>
 # include <mlx.h>
 # include "./get_next_line/get_next_line.h"

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parssing_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mohidbel <mohidbel@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:05:50 by aayad             #+#    #+#             */
-/*   Updated: 2025/09/15 11:10:14 by mohidbel         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:11:13 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,10 +53,10 @@ static int	check_surroundings(t_formap *formap, int i, int j)
 		return (PARSE_FAILURE);
 	if (j <= 0)
 		return (PARSE_FAILURE);
-	if (formap->map[i - 1][j] == ' ' ||
-		formap->map[i + 1][j] == ' ' ||
-		formap->map[i][j - 1] == ' ' ||
-		formap->map[i][j + 1] == ' ')
+	if (formap->map[i - 1][j] == ' ' || formap->map[i + 1][j] == ' ' ||
+		formap->map[i][j - 1] == ' ' || formap->map[i][j + 1] == ' ' ||
+		formap->map[i - 1][j] == '\n' || formap->map[i + 1][j] == '\n' ||
+		formap->map[i][j - 1] == '\n' || formap->map[i][j + 1] == '\n')
 		return (PARSE_FAILURE);
 	return (PARSE_SUCCESS);
 }
