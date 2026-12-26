@@ -2,6 +2,10 @@
 
 A 3D maze explorer inspired by Wolfenstein 3D, written in C with the MiniLibX graphics library. It uses raycasting to turn a 2D map into a first-person view. Team project from the 42 curriculum at 1337.
 
+![cub3D gameplay](docs/demo.gif)
+
+*Bonus version, exploring maps/sub_map.cub*
+
 ## Features
 
 - Textured walls, with a different texture for each direction
