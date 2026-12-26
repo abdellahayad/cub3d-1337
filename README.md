@@ -8,7 +8,7 @@ A 3D maze explorer inspired by Wolfenstein 3D, written in C with the MiniLibX gr
 - Configurable floor and ceiling colours
 - Wall collisions
 - Validation of the map, textures and colours
-- **Bonus:** mouse look and an animated texture
+- **Bonus:** mouse look and an animated on-screen sprite
 
 ## Build
 
